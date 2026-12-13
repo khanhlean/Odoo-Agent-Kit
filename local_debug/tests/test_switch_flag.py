@@ -36,9 +36,9 @@ class TestLocalDebugSwitchFlag(TransactionCase):
             self.assertFalse(service.get_session_payload()["switch_enabled"])
 
     def test_switch_defaults_on_for_local_machines(self):
-        options = {k: v for k, v in config.options.items() if k != "local_debug_switch"}
-        options.update(TOOLS_ON_SWITCH_DEFAULT)
-        with patch.dict(config.options, options, clear=True):
+        # config.options is a ChainMap: odoo.conf values stay in a lower layer, so mask the
+        # key with "" (read as unset) instead of deleting it.
+        with patch.dict(config.options, {**TOOLS_ON_SWITCH_DEFAULT, "local_debug_switch": ""}):
             service = self._service()
             self.assertTrue(service.is_switch_available())
             self.assertTrue(service._get_payload()["internal_users"])
