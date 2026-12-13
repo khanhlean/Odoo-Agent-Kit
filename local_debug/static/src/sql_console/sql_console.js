@@ -12,8 +12,8 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 
-export class MoveoSqlConsole extends Component {
-    static template = "local_debug.MoveoSqlConsole";
+export class SqlConsole extends Component {
+    static template = "local_debug.SqlConsole";
 
     setup() {
         this.orm = useService("orm");
@@ -36,14 +36,14 @@ export class MoveoSqlConsole extends Component {
         onMounted(() => {
             this.scrollHostEl = this.rootRef.el?.closest(".o_content");
             if (this.scrollHostEl) {
-                this.scrollHostEl.classList.add("o_moveo_sql_console_host");
+                this.scrollHostEl.classList.add("o_local_debug_sql_console_host");
             }
             window.addEventListener("keydown", this.onWindowKeydown);
         });
         onWillUnmount(() => {
             window.removeEventListener("keydown", this.onWindowKeydown);
             if (this.scrollHostEl) {
-                this.scrollHostEl.classList.remove("o_moveo_sql_console_host");
+                this.scrollHostEl.classList.remove("o_local_debug_sql_console_host");
             }
         });
     }
@@ -63,8 +63,8 @@ export class MoveoSqlConsole extends Component {
 
     get sqlConsoleThemeClass() {
         return cookie.get("color_scheme") === "dark"
-            ? "o_moveo_sql_console_theme_dark"
-            : "o_moveo_sql_console_theme_light";
+            ? "o_local_debug_sql_console_theme_dark"
+            : "o_local_debug_sql_console_theme_light";
     }
 
     async execute() {
@@ -150,4 +150,4 @@ export class MoveoSqlConsole extends Component {
     }
 }
 
-registry.category("actions").add("local_debug.sql_console", MoveoSqlConsole);
+registry.category("actions").add("local_debug.sql_console", SqlConsole);

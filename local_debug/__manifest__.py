@@ -2,12 +2,12 @@
 {
     "name": "Local Debug",
     "summary": "Local-only debug tools for Odoo development",
-    "version": "19.0.1.7.0",
+    "version": "19.0.1.8.0",
     "category": "Tools",
     "depends": ["web", "mail", "html_editor"],
     "data": [
         "views/web_login_templates.xml",
-        "views/moveo_sql_console_views.xml",
+        "views/sql_console_views.xml",
     ],
     "assets": {
         "web.assets_backend": [
