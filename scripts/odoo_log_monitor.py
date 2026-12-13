@@ -1,14 +1,14 @@
 # ===============================================================================
-# Theo dõi log với các pattern mặc định
+# Follow the log with default patterns
 # > python scripts/odoo_log_monitor.py odoo.log
 
-# Chỉ hiển thị log hiện tại, không theo dõi
+# Print current content only, do not follow
 # > python scripts/odoo_log_monitor.py odoo.log --no-follow
 
-# Theo dõi với patterns tùy chỉnh
+# Follow with custom patterns
 # > python scripts/odoo_log_monitor.py odoo.log -p ERROR SQL WARNING
 
-# Hiển thị tất cả log levels
+# Show every log level
 # > python scripts/odoo_log_monitor.py odoo.log -p DEBUG INFO WARNING ERROR CRITICAL SQL
 
 # ===============================================================================
@@ -84,19 +84,19 @@ class OdooLogTailer:
         return f"{color}{line.rstrip()}{self.RESET}"
 
     def _check_and_clear_log(self):
-        """Kiểm tra và dọn dẹp file log lớn bằng cách xoá trắng"""
+        """Truncate the log file when it grows past max_log_mb"""
         if self.max_log_mb <= 0 or not self.log_file.exists():
             return
             
         try:
-            # Lấy size qua metatdata OS nên siêu nhanh
+            # Size comes from OS metadata, so this is cheap
             size_mb = self.log_file.stat().st_size / (1024 * 1024)
             if size_mb > self.max_log_mb:
-                print(f"🧹 File log vượt quá {self.max_log_mb}MB (hiện tại: {size_mb:.2f}MB). Đang xoá trắng log cũ...")
+                print(f"🧹 Log file exceeds {self.max_log_mb}MB (now {size_mb:.2f}MB). Truncating...")
                 self.log_file.write_text("", encoding="utf-8")
         except PermissionError:
-            # Nếu Odoo đang khoá file, skip không log gì cả để tránh phiền toái hoặc log 1 cảnh báo nhỏ
-            print("⚠️ Log bị khoá bởi tiến trình khác, skip việc xoá log ở lượt này.")
+            # Odoo may hold a lock on the file: skip this round with a short warning
+            print("⚠️ Log file is locked by another process, skipping truncation this round.")
         except Exception:
             pass
 
@@ -118,16 +118,16 @@ class OdooLogTailer:
         if self.cmd:
             cmd_to_run = list(self.cmd)
             if cmd_to_run and cmd_to_run[0] == "python":
-                cmd_to_run[0] = sys.executable  # Ép dùng đúng core Python của .venv thay vì python global của System
+                cmd_to_run[0] = sys.executable  # Use the active (venv) interpreter instead of the system python
 
             cmd_str = " ".join(cmd_to_run)
-            print(f"🚀 Bắt đầu khởi động hệ thống ngầm: {cmd_str}")
-            # Chạy Odoo như một tiến trình ngầm
+            print(f"🚀 Starting background process: {cmd_str}")
+            # Run Odoo as a child process
             self.process = subprocess.Popen(cmd_to_run, shell=False)
             
-            # Đảm bảo file được tạo trước khi validate
+            # Wait until the log file exists before validating it
             if not self.log_file.exists():
-                print(f"⏳ Đang chờ hệ thống khởi tạo log {self.log_file}...")
+                print(f"⏳ Waiting for {self.log_file} to be created...")
                 while not self.log_file.exists():
                     time.sleep(0.3)
 
@@ -139,7 +139,7 @@ class OdooLogTailer:
 
         try:
             with self.log_file.open("r", encoding="utf-8", errors="ignore") as f:
-                # Bỏ qua log cũ nếu đang chạy command mới, hoặc di chuyển cuối file
+                # When launching a command, skip old content and start from the end of the file
                 if self.cmd:
                     f.seek(start_size)
                 elif self.follow:
@@ -160,7 +160,7 @@ class OdooLogTailer:
         except KeyboardInterrupt:
             print("\n👋 Stopping log monitor...")
             if getattr(self, "process", None):
-                print("🛑 Đang đóng tiến trình ngầm (Odoo Server)...")
+                print("🛑 Stopping background process (Odoo server)...")
                 self.process.terminate()
                 try:
                     self.process.wait(timeout=3)
@@ -172,6 +172,11 @@ class OdooLogTailer:
 
 
 def main():
+    # Avoid UnicodeEncodeError on legacy Windows consoles (cp1252/cp437)
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
     parser = argparse.ArgumentParser(
         description="Advanced Odoo Log Monitor",
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -203,14 +208,14 @@ Examples:
         "-c",
         "--cmd",
         nargs=argparse.REMAINDER,
-        help="Lệnh khởi chạy nền (VD: start Odoo server)",
+        help="Command to launch in the background, e.g. the Odoo server (must be last)",
     )
 
     parser.add_argument(
         "--max-log-mb",
         type=int,
         default=50,
-        help="Dung lượng tối đa (MB) của log (mặc định: 50)",
+        help="Truncate the log when it exceeds this size in MB, 0 = never (default: 50)",
     )
 
     args = parser.parse_args()
