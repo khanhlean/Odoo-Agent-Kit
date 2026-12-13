@@ -1,6 +1,8 @@
-# Odoo-Devtool
+# odoo-agent-kit
 
-Developer tooling for **Odoo 19** that I use daily for local development: an in-browser debug HUD with SQL and N+1 metrics, one-click user switching, a safe-by-default setup for restored production databases, and a colored log monitor.
+Tooling that lets developers **and AI agents** debug **Odoo 19**: an in-browser debug HUD with SQL and N+1 metrics, one-click user switching, a safe-by-default setup for restored production databases and a colored log monitor, with an MCP server, an agent evaluation benchmark and a red-team suite on the way.
+
+> Formerly `Odoo-Devtool`; old links redirect here.
 
 ![Odoo](https://img.shields.io/badge/Odoo-19.0-714B67) ![License](https://img.shields.io/badge/license-LGPL--3-blue) ![Python](https://img.shields.io/badge/python-3.7%2B-3776AB)
 
@@ -11,6 +13,16 @@ Developer tooling for **Odoo 19** that I use daily for local development: an in-
 | [`local_debug/`](local_debug/) | Odoo addon: debug HUD, SQL console, fast login/switch, local DB neutralization |
 | [`scripts/odoo_log_monitor.py`](scripts/odoo_log_monitor.py) | Tails `odoo.log` with colors and filters; can launch Odoo itself and auto-trim the log |
 | [`scripts/run_odoo_w_monitor.bat`](scripts/run_odoo_w_monitor.bat) | Windows launcher: stops old Odoo processes, starts Odoo through the monitor in a new window |
+
+## Roadmap: AI agent layer
+
+Planned, not implemented yet.
+
+| Path | Goal |
+|---|---|
+| `mcp/` | MCP server so agents (Claude Code, Codex, ...) can read filtered logs, trace a request's SQL / N+1 queries and inspect views and models through `local_debug` |
+| `bench/` | Benchmark of seeded Odoo bugs (N+1, wrong compute dependencies, broken views, missing access rules). An agent diagnoses and fixes each one using the MCP tools; Odoo tests grade the result. Reports pass rate, steps and cost per model |
+| `redteam/` | Attack cases such as prompt injection hidden in logs or record names, and privilege-escalation requests, measuring how well guardrails block them |
 
 ## `local_debug` addon
 
@@ -28,9 +40,9 @@ Developer tooling for **Odoo 19** that I use daily for local development: an in-
 
 ### Install
 
-1. Clone this repo and add it to `addons_path` (the `scripts/` folder has no `__manifest__.py`, so Odoo ignores it):
+1. Clone this repo and add it to `addons_path` (folders without a `__manifest__.py`, such as `scripts/`, are ignored by Odoo):
    ```ini
-   addons_path = /path/to/odoo/addons,/path/to/Odoo-Devtool
+   addons_path = /path/to/odoo/addons,/path/to/odoo-agent-kit
    ```
 2. Add the flags to `odoo.conf`:
    ```ini
