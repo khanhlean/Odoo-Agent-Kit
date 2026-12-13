@@ -73,7 +73,7 @@ function localDebugSnapshotItem({ env }) {
 
 function resetToDefaultUserItem() {
     const sessionInfo = getLocalDebugSessionInfo();
-    if (!sessionInfo.enabled || !sessionInfo.default_uid) {
+    if (!sessionInfo.switch_enabled || !sessionInfo.default_uid) {
         return null;
     }
     return {

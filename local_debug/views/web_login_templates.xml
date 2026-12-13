@@ -2,7 +2,7 @@
 <odoo>
     <template id="local_debug_login_web_login" inherit_id="web.login">
         <xpath expr="//div[@id='oe_structure_login_bottom']" position="before">
-            <t t-if="local_debug.get('enabled')">
+            <t t-if="local_debug.get('switch_enabled')">
                 <div class="mt-4 pt-3 border-top">
                     <div class="small text-muted text-uppercase mb-3">Local Debug</div>
 

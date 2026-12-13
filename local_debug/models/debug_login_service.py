@@ -94,6 +94,21 @@ class LocalDebugService(models.AbstractModel):
         )
 
     @api.model
+    def is_switch_enabled(self):
+        """Login-without-password features: auto login, user list on /web/login,
+        /local_debug/switch, user-menu switcher. Separate from the debug tools so
+        a shared server (staging) can keep the tools and turn these off."""
+        return self._get_bool_config(
+            "local_debug_switch",
+            "local_debug_login_switch",
+            default=True,
+        )
+
+    @api.model
+    def is_switch_available(self):
+        return self.is_available() and self.is_switch_enabled()
+
+    @api.model
     def get_default_uid(self):
         return self._get_int_config(
             "local_debug_default_uid",
@@ -103,7 +118,7 @@ class LocalDebugService(models.AbstractModel):
 
     @api.model
     def is_auto_login_enabled(self):
-        return self.is_available() and self._get_bool_config(
+        return self.is_switch_available() and self._get_bool_config(
             "local_debug_auto",
             "local_debug_login_auto",
             default=False,
@@ -292,6 +307,7 @@ class LocalDebugService(models.AbstractModel):
         enabled = self.is_available()
         return {
             "enabled": enabled,
+            "switch_enabled": self.is_switch_available(),
             "default_uid": self.get_default_uid(),
             **self._get_runtime_payload(),
         }
@@ -299,13 +315,15 @@ class LocalDebugService(models.AbstractModel):
     @api.model
     def _get_payload(self):
         enabled = self.is_available()
+        switch_enabled = self.is_switch_available()
         return {
             "enabled": enabled,
+            "switch_enabled": switch_enabled,
             "default_uid": self.get_default_uid(),
             **self._get_runtime_payload(),
             "show_portal": self.show_portal_users(),
-            "internal_users": self._get_internal_users() if enabled else [],
-            "portal_users": self._get_portal_users() if enabled else [],
+            "internal_users": self._get_internal_users() if switch_enabled else [],
+            "portal_users": self._get_portal_users() if switch_enabled else [],
             "snapshot": self._get_snapshot() if enabled else {},
         }
 

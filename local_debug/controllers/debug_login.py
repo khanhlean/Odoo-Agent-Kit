@@ -74,7 +74,7 @@ class Home(web_home.Home):
     def local_debug_switch(self, user_id=None, redirect=None, **kwargs):
         web_home.ensure_db()
         service = self._get_local_debug_service()
-        if not service.is_available():
+        if not service.is_switch_available():
             raise NotFound()
 
         user = service.get_switchable_user(user_id)

@@ -24,7 +24,13 @@ local_debug_auto = True
 local_debug_show_portal = False
 local_debug_allow_db_update = False
 local_debug_runtime_sync = True
+; login without password (auto login, user list on /web/login, /local_debug/switch,
+; user-menu switcher). Default True. Set False on shared servers (staging) to keep
+; only the debug tools.
+local_debug_switch = True
 ```
+
+The SQL console is available to administrators (`base.group_system`) only, and only while `local_debug` is on.
 
 ## Current Features
 

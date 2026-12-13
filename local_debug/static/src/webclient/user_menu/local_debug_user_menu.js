@@ -30,7 +30,7 @@ export class LocalDebugUserMenu extends Component {
             }
             try {
                 const payload = await getLocalDebugPayload();
-                this.state.enabled = !!payload.enabled;
+                this.state.enabled = !!payload.switch_enabled;
                 this.state.showPortal = !!payload.show_portal;
                 this.state.internalUsers = payload.internal_users || [];
                 this.state.portalUsers = payload.portal_users || [];

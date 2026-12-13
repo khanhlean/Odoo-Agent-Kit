@@ -4,7 +4,7 @@ import re
 import time
 
 from odoo import _, api, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import config
 from odoo.tools.misc import str2bool
 
@@ -51,6 +51,11 @@ class LocalDebugSqlConsoleRpc(models.AbstractModel):
 
     @api.model
     def execute_query(self, query, limit=0):
+        if not self.env["local.debug.login.service"].sudo().is_available():
+            raise AccessError(_("SQL console is disabled (local_debug is off)."))
+        if not self.env.user.has_group("base.group_system"):
+            raise AccessError(_("SQL console is for administrators only."))
+
         query = (query or "").strip()
         if not query:
             raise UserError(_("SQL query is required."))
