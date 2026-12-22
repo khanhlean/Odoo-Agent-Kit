@@ -1,0 +1,32 @@
+name: Odoo 19 tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  odoo-devtools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: ci
+          POSTGRES_DB: odoo_devtools_test
+        options: >-
+          --health-cmd "pg_isready -U odoo -d odoo_devtools_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install and upgrade the addon
+        run: |
+          network=$(docker inspect -f '{{.HostConfig.NetworkMode}}' "${{ job.services.postgres.id }}")
+          for mode in -i -u; do
+            docker run --rm --network "$network" \
+              -e HOST=postgres -e USER=odoo -e PASSWORD=ci \
+              -v "$PWD:/mnt/extra-addons:ro" odoo:19.0 \
+              odoo -d odoo_devtools_test "$mode" odoo_devtools --stop-after-init \
+              --max-cron-threads=0 --test-tags /odoo_devtools
+          done

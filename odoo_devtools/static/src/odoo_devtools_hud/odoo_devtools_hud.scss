@@ -1,0 +1,806 @@
+.o_odoo_devtools_strip {
+    --o-odoo-devtools-collapse-border: rgba(255, 193, 7, 0.18);
+    --o-odoo-devtools-collapse-bg: rgba(0, 0, 0, 0.5);
+    --o-odoo-devtools-collapse-color: #fff4d1;
+    --o-odoo-devtools-collapse-shadow: 0 0.35rem 0.8rem rgba(0, 0, 0, 0.18);
+    --o-odoo-devtools-collapse-border-hover: rgba(255, 193, 7, 0.32);
+    --o-odoo-devtools-collapse-bg-hover: rgba(255, 193, 7, 0.14);
+    --o-odoo-devtools-collapse-color-hover: #fff7df;
+    --o-odoo-devtools-badge-border: rgba(255, 255, 255, 0.08);
+    --o-odoo-devtools-badge-bg: rgba(255, 255, 255, 0.06);
+    --o-odoo-devtools-badge-color: #f8f3df;
+    --o-odoo-devtools-badge-muted-border: rgba(255, 255, 255, 0.08);
+    --o-odoo-devtools-badge-muted-bg: rgba(255, 255, 255, 0.05);
+    --o-odoo-devtools-badge-muted-color: rgba(248, 243, 223, 0.82);
+    --o-odoo-devtools-badge-info-border: rgba(13, 202, 240, 0.22);
+    --o-odoo-devtools-badge-info-bg: rgba(13, 202, 240, 0.12);
+    --o-odoo-devtools-badge-info-color: #8ee9ff;
+    --o-odoo-devtools-badge-success-border: rgba(25, 135, 84, 0.24);
+    --o-odoo-devtools-badge-success-bg: rgba(25, 135, 84, 0.16);
+    --o-odoo-devtools-badge-success-color: #8cf0b2;
+    --o-odoo-devtools-badge-warning-border: rgba(255, 193, 7, 0.24);
+    --o-odoo-devtools-badge-warning-bg: rgba(255, 193, 7, 0.16);
+    --o-odoo-devtools-badge-warning-color: #ffd979;
+    --o-odoo-devtools-badge-danger-border: rgba(220, 53, 69, 0.22);
+    --o-odoo-devtools-badge-danger-bg: rgba(220, 53, 69, 0.14);
+    --o-odoo-devtools-badge-danger-color: #ffb3bc;
+    --o-odoo-devtools-badge-neutral-border: rgba(173, 181, 189, 0.18);
+    --o-odoo-devtools-badge-neutral-bg: rgba(173, 181, 189, 0.12);
+    --o-odoo-devtools-badge-neutral-color: #d7dde5;
+    --o-odoo-devtools-help-trigger-bg: rgba(255, 255, 255, 0.06);
+    --o-odoo-devtools-help-trigger-color: rgba(255, 244, 209, 0.88);
+    --o-odoo-devtools-help-trigger-bg-hover: rgba(255, 193, 7, 0.16);
+    --o-odoo-devtools-help-trigger-color-hover: #fff7df;
+    --o-odoo-devtools-help-popover-border: rgba(255, 193, 7, 0.18);
+    --o-odoo-devtools-help-popover-bg: rgba(12, 16, 23, 0.96);
+    --o-odoo-devtools-help-popover-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    --o-odoo-devtools-help-popover-color: #f8f3df;
+    --o-odoo-devtools-help-title-color: #ffd979;
+    --o-odoo-devtools-help-code-bg: rgba(255, 255, 255, 0.08);
+    --o-odoo-devtools-help-code-color: #fff7df;
+    --o-odoo-devtools-metric-border: rgba(255, 193, 7, 0.14);
+    --o-odoo-devtools-metric-bg: rgba(255, 193, 7, 0.06);
+    --o-odoo-devtools-metric-color: #ffd979;
+    --o-odoo-devtools-metric-loading-border: rgba(255, 193, 7, 0.32);
+    --o-odoo-devtools-metric-loading-bg: rgba(255, 193, 7, 0.12);
+    --o-odoo-devtools-chip-border: rgba(255, 193, 7, 0.14);
+    --o-odoo-devtools-chip-bg: rgba(0, 0, 0, 0.4);
+    --o-odoo-devtools-chip-color: #fff4d1;
+    --o-odoo-devtools-chip-shadow: none;
+    --o-odoo-devtools-chip-bg-hover: rgba(255, 193, 7, 0.1);
+    --o-odoo-devtools-chip-border-hover: rgba(255, 193, 7, 0.24);
+    --o-odoo-devtools-chip-color-hover: #fff7df;
+    --o-odoo-devtools-chip-chatter-on-border: rgba(25, 135, 84, 0.24);
+    --o-odoo-devtools-chip-chatter-on-bg: rgba(25, 135, 84, 0.14);
+    --o-odoo-devtools-chip-chatter-on-color: #d8ffe4;
+    --o-odoo-devtools-chip-chatter-on-bg-hover: rgba(25, 135, 84, 0.2);
+    --o-odoo-devtools-chip-chatter-on-border-hover: rgba(25, 135, 84, 0.34);
+    --o-odoo-devtools-chip-chatter-off-border: rgba(220, 53, 69, 0.24);
+    --o-odoo-devtools-chip-chatter-off-bg: rgba(220, 53, 69, 0.16);
+    --o-odoo-devtools-chip-chatter-off-color: #ffd7dd;
+    --o-odoo-devtools-chip-chatter-off-bg-hover: rgba(220, 53, 69, 0.22);
+    --o-odoo-devtools-chip-chatter-off-border-hover: rgba(220, 53, 69, 0.34);
+    --o-odoo-devtools-copy-icon-color: inherit;
+    --o-odoo-devtools-chip-action-bg: rgba(255, 255, 255, 0.04);
+    --o-odoo-devtools-chip-action-bg-hover: rgba(255, 193, 7, 0.14);
+    --o-odoo-devtools-chip-action-color-hover: #fff7df;
+    --o-odoo-devtools-chip-action-active-bg: rgba(255, 193, 7, 0.2);
+    --o-odoo-devtools-chip-action-active-color: #fff7df;
+    --o-odoo-devtools-chip-action-active-shadow: inset 0 0 0 1px rgba(255, 193, 7, 0.18);
+    --o-odoo-devtools-switch-panel-border: rgba(255, 193, 7, 0.14);
+    --o-odoo-devtools-switch-panel-bg: rgba(0, 0, 0, 0.9);
+    --o-odoo-devtools-switch-panel-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    --o-odoo-devtools-switch-panel-color: #fff4d1;
+    --o-odoo-devtools-switch-title-color: rgba(255, 244, 209, 0.78);
+    --o-odoo-devtools-key-color: rgba(255, 244, 209, 0.72);
+    --o-odoo-devtools-hint-color: rgba(255, 244, 209, 0.7);
+    --o-odoo-devtools-nplusone-border: rgba(220, 53, 69, 0.26);
+    --o-odoo-devtools-nplusone-bg: rgba(220, 53, 69, 0.16);
+    --o-odoo-devtools-nplusone-color: #ffb3bc;
+    --o-odoo-devtools-nplusone-bg-hover: rgba(220, 53, 69, 0.24);
+    --o-odoo-devtools-nplusone-color-hover: #ffd7dd;
+    position: relative;
+    z-index: 1010;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: center;
+    transition: grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.o_odoo_devtools_strip.o_odoo_devtools_theme_light {
+    --o-odoo-devtools-collapse-border: rgba(0, 0, 0, 0.15);
+    --o-odoo-devtools-collapse-bg: rgba(241, 245, 249, 0.96);
+    --o-odoo-devtools-collapse-color: #0f172a;
+    --o-odoo-devtools-collapse-shadow: 0 0.35rem 0.85rem rgba(15, 23, 42, 0.1);
+    --o-odoo-devtools-collapse-border-hover: rgba(100, 116, 139, 0.45);
+    --o-odoo-devtools-collapse-bg-hover: rgba(226, 232, 240, 0.95);
+    --o-odoo-devtools-collapse-color-hover: #000000;
+    --o-odoo-devtools-badge-border: rgba(148, 163, 184, 0.4);
+    --o-odoo-devtools-badge-bg: rgba(248, 250, 252, 0.92);
+    --o-odoo-devtools-badge-color: #0f172a;
+    --o-odoo-devtools-badge-muted-border: rgba(148, 163, 184, 0.32);
+    --o-odoo-devtools-badge-muted-bg: rgba(241, 245, 249, 0.92);
+    --o-odoo-devtools-badge-muted-color: rgba(51, 65, 85, 0.86);
+    --o-odoo-devtools-badge-info-border: rgba(13, 202, 240, 0.28);
+    --o-odoo-devtools-badge-info-bg: rgba(13, 202, 240, 0.15);
+    --o-odoo-devtools-badge-info-color: #087990;
+    --o-odoo-devtools-badge-success-border: rgba(25, 135, 84, 0.28);
+    --o-odoo-devtools-badge-success-bg: rgba(25, 135, 84, 0.15);
+    --o-odoo-devtools-badge-success-color: #145a32;
+    --o-odoo-devtools-badge-warning-border: rgba(255, 193, 7, 0.35);
+    --o-odoo-devtools-badge-warning-bg: rgba(255, 193, 7, 0.18);
+    --o-odoo-devtools-badge-warning-color: #664d03;
+    --o-odoo-devtools-badge-danger-border: rgba(220, 53, 69, 0.24);
+    --o-odoo-devtools-badge-danger-bg: rgba(220, 53, 69, 0.12);
+    --o-odoo-devtools-badge-danger-color: #842029;
+    --o-odoo-devtools-badge-neutral-border: rgba(173, 181, 189, 0.24);
+    --o-odoo-devtools-badge-neutral-bg: rgba(173, 181, 189, 0.15);
+    --o-odoo-devtools-badge-neutral-color: #495057;
+    --o-odoo-devtools-help-trigger-bg: rgba(226, 232, 240, 0.9);
+    --o-odoo-devtools-help-trigger-color: #334155;
+    --o-odoo-devtools-help-trigger-bg-hover: rgba(203, 213, 225, 0.95);
+    --o-odoo-devtools-help-trigger-color-hover: #000000;
+    --o-odoo-devtools-help-popover-border: rgba(148, 163, 184, 0.45);
+    --o-odoo-devtools-help-popover-bg: rgba(255, 255, 255, 0.98);
+    --o-odoo-devtools-help-popover-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+    --o-odoo-devtools-help-popover-color: #1f2937;
+    --o-odoo-devtools-help-title-color: #b28000;
+    --o-odoo-devtools-help-code-bg: rgba(226, 232, 240, 0.72);
+    --o-odoo-devtools-help-code-color: #0f172a;
+    --o-odoo-devtools-metric-border: rgba(245, 158, 11, 0.42);
+    --o-odoo-devtools-metric-bg: rgba(255, 251, 235, 0.96);
+    --o-odoo-devtools-metric-color: #78350f;
+    --o-odoo-devtools-metric-loading-border: rgba(245, 158, 11, 0.52);
+    --o-odoo-devtools-metric-loading-bg: rgba(254, 243, 199, 0.96);
+    --o-odoo-devtools-chip-border: rgba(148, 163, 184, 0.42);
+    --o-odoo-devtools-chip-bg: rgba(248, 250, 252, 0.96);
+    --o-odoo-devtools-chip-color: #0f172a;
+    --o-odoo-devtools-chip-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --o-odoo-devtools-chip-bg-hover: rgba(241, 245, 249, 0.98);
+    --o-odoo-devtools-chip-border-hover: rgba(100, 116, 139, 0.42);
+    --o-odoo-devtools-chip-color-hover: #000000;
+    --o-odoo-devtools-chip-chatter-on-border: rgba(25, 135, 84, 0.28);
+    --o-odoo-devtools-chip-chatter-on-bg: rgba(25, 135, 84, 0.1);
+    --o-odoo-devtools-chip-chatter-on-color: #145a32;
+    --o-odoo-devtools-chip-chatter-on-bg-hover: rgba(25, 135, 84, 0.16);
+    --o-odoo-devtools-chip-chatter-on-border-hover: rgba(25, 135, 84, 0.35);
+    --o-odoo-devtools-chip-chatter-off-border: rgba(220, 53, 69, 0.24);
+    --o-odoo-devtools-chip-chatter-off-bg: rgba(220, 53, 69, 0.08);
+    --o-odoo-devtools-chip-chatter-off-color: #842029;
+    --o-odoo-devtools-chip-chatter-off-bg-hover: rgba(220, 53, 69, 0.14);
+    --o-odoo-devtools-chip-chatter-off-border-hover: rgba(220, 53, 69, 0.32);
+    --o-odoo-devtools-copy-icon-color: #334155;
+    --o-odoo-devtools-chip-action-bg: rgba(226, 232, 240, 0.92);
+    --o-odoo-devtools-chip-action-bg-hover: rgba(203, 213, 225, 0.95);
+    --o-odoo-devtools-chip-action-color-hover: #000000;
+    --o-odoo-devtools-chip-action-active-bg: rgba(254, 240, 138, 0.72);
+    --o-odoo-devtools-chip-action-active-color: #713f12;
+    --o-odoo-devtools-chip-action-active-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    --o-odoo-devtools-switch-panel-border: rgba(148, 163, 184, 0.42);
+    --o-odoo-devtools-switch-panel-bg: rgba(255, 255, 255, 0.98);
+    --o-odoo-devtools-switch-panel-shadow: 0 16px 36px rgba(15, 23, 42, 0.14);
+    --o-odoo-devtools-switch-panel-color: #0f172a;
+    --o-odoo-devtools-switch-title-color: rgba(51, 65, 85, 0.9);
+    --o-odoo-devtools-key-color: rgba(51, 65, 85, 0.88);
+    --o-odoo-devtools-hint-color: rgba(71, 85, 105, 0.88);
+    --o-odoo-devtools-nplusone-border: rgba(239, 68, 68, 0.32);
+    --o-odoo-devtools-nplusone-bg: rgba(254, 242, 242, 0.98);
+    --o-odoo-devtools-nplusone-color: #991b1b;
+    --o-odoo-devtools-nplusone-bg-hover: rgba(254, 226, 226, 0.98);
+    --o-odoo-devtools-nplusone-color-hover: #7f1d1d;
+}
+
+.o_odoo_devtools_strip_inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    align-self: stretch;
+    width: 100%;
+    min-height: 0;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    padding: 0.4rem 0.85rem;
+    overflow: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transform-origin: top center;
+    transition:
+        padding-top 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding-bottom 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 150ms ease-out,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.o_odoo_devtools_strip--collapsed {
+    grid-template-rows: minmax(0, 0fr) auto;
+}
+
+.o_odoo_devtools_strip--collapsed .o_odoo_devtools_strip_inner {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+    min-height: 0;
+    overflow: clip;
+    opacity: 0;
+    transform: translateY(-0.2rem) scaleY(0.98);
+    pointer-events: none;
+}
+
+.o_odoo_devtools_collapse_toggle {
+    position: relative;
+    z-index: 1;
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.05rem;
+    height: 1.35rem;
+    margin: -0.08rem 0 0.18rem;
+    padding: 0;
+    border: 1px solid var(--o-odoo-devtools-collapse-border);
+    border-radius: 0 0 0.55rem 0.55rem;
+    background: var(--o-odoo-devtools-collapse-bg);
+    color: var(--o-odoo-devtools-collapse-color);
+    box-shadow: var(--o-odoo-devtools-collapse-shadow);
+    cursor: pointer;
+    justify-self: center;
+    align-self: center;
+    transition:
+        transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms ease,
+        background-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+    will-change: transform;
+}
+
+.o_odoo_devtools_collapse_toggle:hover,
+.o_odoo_devtools_collapse_toggle:focus-visible {
+    border-color: var(--o-odoo-devtools-collapse-border-hover);
+    background: var(--o-odoo-devtools-collapse-bg-hover);
+    color: var(--o-odoo-devtools-collapse-color-hover);
+    transform: scale(1.04);
+    outline: none;
+}
+
+.o_odoo_devtools_strip--collapsed {
+    background: $o-navbar-background;
+    border-bottom: $o-navbar-border-bottom;
+}
+
+.o_home_menu_background .o_odoo_devtools_strip--collapsed,
+.o_home_menu .o_odoo_devtools_strip--collapsed {
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
+.o_odoo_devtools_strip--collapsed .o_odoo_devtools_collapse_toggle {
+    margin-top: 0.18rem;
+    border-radius: 0.55rem;
+}
+
+.o_odoo_devtools_runtime {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.38rem;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+
+.o_odoo_devtools_badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--o-odoo-devtools-badge-border);
+    border-radius: 999px;
+    background: var(--o-odoo-devtools-badge-bg);
+    color: var(--o-odoo-devtools-badge-color);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.o_odoo_devtools_badge_key {
+    opacity: 0.72;
+}
+
+.o_odoo_devtools_badge_value {
+    font-family: var(--bs-font-monospace);
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
+.o_odoo_devtools_badge--muted {
+    border-color: var(--o-odoo-devtools-badge-muted-border);
+    background: var(--o-odoo-devtools-badge-muted-bg);
+    color: var(--o-odoo-devtools-badge-muted-color);
+}
+
+.o_odoo_devtools_badge--info {
+    border-color: var(--o-odoo-devtools-badge-info-border);
+    background: var(--o-odoo-devtools-badge-info-bg);
+    color: var(--o-odoo-devtools-badge-info-color);
+}
+
+.o_odoo_devtools_badge--success {
+    border-color: var(--o-odoo-devtools-badge-success-border);
+    background: var(--o-odoo-devtools-badge-success-bg);
+    color: var(--o-odoo-devtools-badge-success-color);
+}
+
+.o_odoo_devtools_badge--warning {
+    border-color: var(--o-odoo-devtools-badge-warning-border);
+    background: var(--o-odoo-devtools-badge-warning-bg);
+    color: var(--o-odoo-devtools-badge-warning-color);
+}
+
+.o_odoo_devtools_badge--danger {
+    border-color: var(--o-odoo-devtools-badge-danger-border);
+    background: var(--o-odoo-devtools-badge-danger-bg);
+    color: var(--o-odoo-devtools-badge-danger-color);
+}
+
+.o_odoo_devtools_badge--neutral {
+    border-color: var(--o-odoo-devtools-badge-neutral-border);
+    background: var(--o-odoo-devtools-badge-neutral-bg);
+    color: var(--o-odoo-devtools-badge-neutral-color);
+}
+
+.o_odoo_devtools_help {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.o_odoo_devtools_help_trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--o-odoo-devtools-help-trigger-bg);
+    color: var(--o-odoo-devtools-help-trigger-color);
+    cursor: help;
+}
+
+.o_odoo_devtools_help_trigger:hover,
+.o_odoo_devtools_help_trigger:focus-visible {
+    background: var(--o-odoo-devtools-help-trigger-bg-hover);
+    color: var(--o-odoo-devtools-help-trigger-color-hover);
+    outline: none;
+}
+
+.o_odoo_devtools_help_popover {
+    position: absolute;
+    top: calc(100% + 0.55rem);
+    z-index: 1060;
+    display: none;
+    width: 32rem;
+    max-width: calc(100vw - 2rem);
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--o-odoo-devtools-help-popover-border);
+    border-radius: 0.75rem;
+    background: var(--o-odoo-devtools-help-popover-bg);
+    box-shadow: var(--o-odoo-devtools-help-popover-shadow);
+    color: var(--o-odoo-devtools-help-popover-color);
+    font-size: 0.72rem;
+    line-height: 1.45;
+}
+
+.o_odoo_devtools_help:hover .o_odoo_devtools_help_popover,
+.o_odoo_devtools_help:focus-within .o_odoo_devtools_help_popover {
+    display: block;
+}
+
+.o_odoo_devtools_help--panel {
+    margin-left: auto;
+}
+
+.o_odoo_devtools_help--panel .o_odoo_devtools_help_popover {
+    top: calc(100% + 0.45rem);
+    left: auto;
+}
+
+.o_odoo_devtools_help_title {
+    margin-bottom: 0.45rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--o-odoo-devtools-help-title-color);
+}
+
+.o_odoo_devtools_help_line + .o_odoo_devtools_help_line {
+    margin-top: 0.35rem;
+}
+
+.o_odoo_devtools_help_line code {
+    padding: 0.08rem 0.28rem;
+    border-radius: 0.3rem;
+    background: var(--o-odoo-devtools-help-code-bg);
+    color: var(--o-odoo-devtools-help-code-color);
+}
+
+.o_odoo_devtools_metric,
+.o_odoo_devtools_chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-width: 0;
+    max-width: 30rem!important;
+    border-radius: 0.65rem;
+    font-size: 0.79rem;
+    line-height: 1.15;
+    height: 2.1rem;
+    transition: all 0.2s ease;
+    &:hover {
+        transform: scale(1.04);
+    }
+}
+
+.o_odoo_devtools_metric {
+    padding: 0.38rem 0.7rem;
+    border: 1px solid var(--o-odoo-devtools-metric-border);
+    background: var(--o-odoo-devtools-metric-bg);
+    color: var(--o-odoo-devtools-metric-color);
+    transition: all 0.2s ease;
+
+    &--loading {
+        animation: odoo-devtools-pulse 1.5s infinite ease-in-out;
+        border-color: var(--o-odoo-devtools-metric-loading-border);
+        background: var(--o-odoo-devtools-metric-loading-bg);
+    }
+}
+
+.o_odoo_devtools_nplusone_button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-height: 1.35rem;
+    padding: 0 0.38rem;
+    border: 1px solid var(--o-odoo-devtools-nplusone-border);
+    border-radius: 0.4rem;
+    background: var(--o-odoo-devtools-nplusone-bg);
+    color: var(--o-odoo-devtools-nplusone-color);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.72rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.o_odoo_devtools_nplusone_button:hover,
+.o_odoo_devtools_nplusone_button:focus-visible {
+    background: var(--o-odoo-devtools-nplusone-bg-hover);
+    color: var(--o-odoo-devtools-nplusone-color-hover);
+    outline: none;
+}
+
+@keyframes odoo-devtools-pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.65;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.o_odoo_devtools_debug_switch {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    flex: 0 0 auto;
+    max-width: 100%;
+}
+
+.o_odoo_devtools_chip {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.38rem 0.72rem;
+    border: 1px solid var(--o-odoo-devtools-chip-border);
+    background: var(--o-odoo-devtools-chip-bg) !important;
+    color: var(--o-odoo-devtools-chip-color);
+    text-align: left;
+    box-shadow: var(--o-odoo-devtools-chip-shadow);
+    cursor: pointer !important;
+}
+
+.o_odoo_devtools_chip:hover,
+.o_odoo_devtools_chip:focus-visible {
+    background: var(--o-odoo-devtools-chip-bg-hover) !important;
+    border-color: var(--o-odoo-devtools-chip-border-hover);
+    color: var(--o-odoo-devtools-chip-color-hover);
+}
+
+.o_odoo_devtools_chip--static {
+    cursor: default;
+}
+
+.o_odoo_devtools_chip--toggle {
+    cursor: pointer !important;
+}
+
+.o_odoo_devtools_chip--chatter-on {
+    border-color: var(--o-odoo-devtools-chip-chatter-on-border);
+    background: var(--o-odoo-devtools-chip-chatter-on-bg) !important;
+    color: var(--o-odoo-devtools-chip-chatter-on-color);
+}
+
+.o_odoo_devtools_chip--chatter-on:hover,
+.o_odoo_devtools_chip--chatter-on:focus-visible {
+    background: var(--o-odoo-devtools-chip-chatter-on-bg-hover) !important;
+    border-color: var(--o-odoo-devtools-chip-chatter-on-border-hover);
+}
+
+.o_odoo_devtools_chip--chatter-off {
+    border-color: var(--o-odoo-devtools-chip-chatter-off-border);
+    background: var(--o-odoo-devtools-chip-chatter-off-bg) !important;
+    color: var(--o-odoo-devtools-chip-chatter-off-color);
+}
+
+.o_odoo_devtools_chip--chatter-off:hover,
+.o_odoo_devtools_chip--chatter-off:focus-visible {
+    background: var(--o-odoo-devtools-chip-chatter-off-bg-hover) !important;
+    border-color: var(--o-odoo-devtools-chip-chatter-off-border-hover);
+}
+
+.o_odoo_devtools_sync_dot {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 999px;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.o_odoo_devtools_sync_dot--live {
+    background: #3ad37a;
+    box-shadow:
+        0 0 0 1px rgba(58, 211, 122, 0.18),
+        0 0 0.4rem rgba(58, 211, 122, 0.28);
+}
+
+.o_odoo_devtools_sync_dot--reload {
+    background: #ffbf47;
+    box-shadow:
+        0 0 0 1px rgba(255, 191, 71, 0.18),
+        0 0 0.4rem rgba(255, 191, 71, 0.28);
+}
+
+.o_odoo_devtools_chip_body {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.o_odoo_devtools_key {
+    flex: 0 0 auto;
+    color: var(--o-odoo-devtools-key-color);
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.o_odoo_devtools_value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.78rem;
+    color: inherit;
+}
+
+.o_odoo_devtools_copy_icon {
+    flex: 0 0 auto;
+    opacity: 0.42;
+    font-size: 0.73rem;
+    color: var(--o-odoo-devtools-copy-icon-color);
+}
+
+.o_odoo_devtools_chip_actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22rem;
+    margin-left: auto;
+}
+
+.o_odoo_devtools_chip_hint {
+    max-width: 8rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--o-odoo-devtools-hint-color);
+    font-family: var(--bs-font-monospace);
+    font-size: 0.67rem;
+}
+
+.o_odoo_devtools_chip_toggle_icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.2rem;
+    opacity: 0.78;
+}
+
+.o_odoo_devtools_chip_action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0.45rem;
+    background: var(--o-odoo-devtools-chip-action-bg);
+    color: inherit;
+    cursor: pointer;
+}
+
+.o_odoo_devtools_chip_action:hover,
+.o_odoo_devtools_chip_action:focus-visible {
+    background: var(--o-odoo-devtools-chip-action-bg-hover);
+    color: var(--o-odoo-devtools-chip-action-color-hover);
+    outline: none;
+}
+
+.o_odoo_devtools_chip_action--label {
+    width: auto;
+    min-width: 2.15rem;
+    padding: 0 0.55rem;
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.o_odoo_devtools_chip_action--active {
+    background: var(--o-odoo-devtools-chip-action-active-bg);
+    color: var(--o-odoo-devtools-chip-action-active-color);
+    box-shadow: var(--o-odoo-devtools-chip-action-active-shadow);
+}
+
+.o_odoo_devtools_debug_switch_panel {
+    position: absolute;
+    top: calc(100% + 0.38rem);
+    left: 0;
+    z-index: 1050;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    min-width: 25rem;
+    max-width: calc(100vw - 1.4rem);
+    padding: 0.45rem 0.55rem 0.5rem;
+    border: 1px solid var(--o-odoo-devtools-switch-panel-border);
+    border-radius: 0.65rem;
+    background: var(--o-odoo-devtools-switch-panel-bg);
+    box-shadow: var(--o-odoo-devtools-switch-panel-shadow);
+    color: var(--o-odoo-devtools-switch-panel-color);
+}
+
+.o_odoo_devtools_debug_switch_meta {
+    display: block;
+    width: 100%;
+}
+
+.o_odoo_devtools_debug_switch_header {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.o_odoo_devtools_debug_switch_title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--o-odoo-devtools-switch-title-color);
+}
+
+.o_odoo_devtools_debug_switch_actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.28rem;
+    margin-left: 0;
+    width: 100%;
+}
+
+.o_odoo_devtools_divider {
+    opacity: 0.45;
+}
+
+.o_odoo_devtools_arch_dialog {
+    max-height: 70vh;
+    overflow: auto;
+    padding: 0.9rem;
+    border-radius: 0.6rem;
+    background: rgba(248, 249, 250, 0.9);
+    color: #1f2937;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.o_odoo_devtools_chatter_disabled {
+    .o_form_view,
+    .o_form_sheet_bg {
+        max-width: 100% !important;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .o_odoo_devtools_strip {
+        display: grid;
+        grid-template-rows: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0;
+        padding: 0.35rem 0.55rem;
+    }
+
+    .o_odoo_devtools_strip_inner {
+        display: flex;
+        flex: 1 1 auto;
+        min-height: 0;
+        gap: 0.45rem;
+        width: 100%;
+        padding: 0;
+    }
+
+    .o_odoo_devtools_strip--collapsed {
+        grid-template-rows: minmax(0, 0fr) auto;
+    }
+
+    .o_odoo_devtools_collapse_toggle {
+        margin-bottom: 0;
+    }
+
+    .o_odoo_devtools_runtime {
+        width: 100%;
+    }
+
+    .o_odoo_devtools_chip_body {
+        gap: 0.35rem;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .o_odoo_devtools_chip_actions {
+        width: 100%;
+        justify-content: flex-end;
+        margin-left: 0;
+    }
+
+    .o_odoo_devtools_debug_switch {
+        width: 100%;
+    }
+
+    .o_odoo_devtools_debug_switch_meta {
+        width: 100%;
+    }
+
+    .o_odoo_devtools_debug_switch_header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .o_odoo_devtools_help_popover {
+        right: auto;
+        left: 0;
+        z-index: 1060;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .o_odoo_devtools_strip {
+        transition: none;
+    }
+
+    .o_odoo_devtools_strip_inner {
+        transition: none;
+        will-change: auto;
+    }
+
+    .o_odoo_devtools_collapse_toggle {
+        transition: none;
+        will-change: auto;
+    }
+}

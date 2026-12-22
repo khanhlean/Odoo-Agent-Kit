@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="odoo_devtools_login_web_login" inherit_id="web.login">
+        <xpath expr="//div[@id='oe_structure_login_bottom']" position="before">
+            <t t-if="odoo_devtools.get('switch_enabled')">
+                <div class="mt-4 pt-3 border-top">
+                    <div class="small text-muted text-uppercase mb-3">Odoo DevTools</div>
+
+                    <form action="/odoo_devtools/switch" method="post" class="mb-3">
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="redirect" t-att-value="redirect"/>
+                        <label for="odoo_devtools_internal_user" class="form-label">Internal User</label>
+                        <div class="input-group">
+                            <select
+                                id="odoo_devtools_internal_user"
+                                name="user_id"
+                                class="form-select"
+                                required="required"
+                            >
+                                <option
+                                    t-foreach="odoo_devtools.get('internal_users', [])"
+                                    t-as="user"
+                                    t-att-value="user['id']"
+                                    t-att-selected="user['id'] == odoo_devtools.get('default_uid') and 'selected' or None"
+                                >
+                                    <t t-esc="user['label']"/>
+                                </option>
+                            </select>
+                            <button type="submit" class="btn btn-outline-primary">Login</button>
+                        </div>
+                    </form>
+
+                    <form
+                        t-if="odoo_devtools.get('show_portal') and odoo_devtools.get('portal_users')"
+                        action="/odoo_devtools/switch"
+                        method="post"
+                    >
+                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                        <input type="hidden" name="redirect" t-att-value="redirect"/>
+                        <label for="odoo_devtools_portal_user" class="form-label">Portal User</label>
+                        <div class="input-group">
+                            <select
+                                id="odoo_devtools_portal_user"
+                                name="user_id"
+                                class="form-select"
+                                required="required"
+                            >
+                                <option
+                                    t-foreach="odoo_devtools.get('portal_users', [])"
+                                    t-as="user"
+                                    t-att-value="user['id']"
+                                >
+                                    <t t-esc="user['label']"/>
+                                </option>
+                            </select>
+                            <button type="submit" class="btn btn-outline-secondary">Login</button>
+                        </div>
+                    </form>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

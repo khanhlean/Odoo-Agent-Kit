@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="odoo_devtools_sql_console_client_action" model="ir.actions.client">
+        <field name="name">SQL Console</field>
+        <field name="tag">odoo_devtools.sql_console</field>
+    </record>
+
+    <menuitem groups="base.group_system"
+        id="menu_odoo_devtools_root"
+        name="Odoo DevTools"
+        sequence="90"
+        web_icon="odoo_devtools,static/description/icon.png"
+    />
+
+    <menuitem groups="base.group_system"
+        id="menu_odoo_devtools_sql_console"
+        name="SQL Console"
+        parent="odoo_devtools.menu_odoo_devtools_root"
+        action="odoo_devtools_sql_console_client_action"
+        sequence="10"
+    />
+</odoo>
