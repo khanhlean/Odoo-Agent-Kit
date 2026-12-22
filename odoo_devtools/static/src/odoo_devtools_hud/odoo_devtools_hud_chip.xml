@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_devtools.OdooDevToolsHUDChip">
+        <button
+            type="button"
+            class="o_odoo_devtools_chip"
+            t-att-title="chip_title"
+            t-on-click="() => this.copyOdooDevToolsValue(chip_value, chip_copy_label)"
+        >
+            <i t-att-class="chip_icon_class"/>
+            <span class="o_odoo_devtools_chip_body">
+                <span class="o_odoo_devtools_key" t-esc="chip_key"/>
+                <span class="o_odoo_devtools_value" t-esc="chip_value"/>
+            </span>
+            <i class="fa fa-copy o_odoo_devtools_copy_icon"/>
+        </button>
+    </t>
+</templates>

@@ -36,7 +36,7 @@ class OdooLogTailer:
     }
     RESET = "\033[0m"
 
-    def __init__(self, log_file: str, patterns: Optional[list] = None, follow: bool = True, cmd: Optional[list] = None, max_log_mb: int = 50):
+    def __init__(self, log_file: str, patterns: Optional[list] = None, follow: bool = True, cmd: Optional[list] = None, max_log_mb: int = 0):
         self.log_file = Path(log_file)
         self.max_log_mb = max_log_mb
         self.follow = follow
@@ -214,8 +214,8 @@ Examples:
     parser.add_argument(
         "--max-log-mb",
         type=int,
-        default=50,
-        help="Truncate the log when it exceeds this size in MB, 0 = never (default: 50)",
+        default=0,
+        help="Truncate the log when it exceeds this size in MB, 0 = never (default: 0)",
     )
 
     args = parser.parse_args()

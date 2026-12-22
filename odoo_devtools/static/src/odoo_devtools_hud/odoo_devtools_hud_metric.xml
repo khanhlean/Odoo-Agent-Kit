@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_devtools.OdooDevToolsHUDMetric">
+        <div
+            t-att-class="{'o_odoo_devtools_metric': true, 'o_odoo_devtools_metric--loading': odooDevToolsHud.isLoading}"
+            t-att-title="'Queries: ' + odooDevToolsHud.queries + ' | Client: ' + odooDevToolsHud.time + 'ms | Server: ' + (odooDevToolsHud.isLoading ? 'pending' : odooDevToolsHud.serverTime + 'ms')"
+        >
+            <i class="fa fa-database" title="SQL queries"/>
+            <span class="font-monospace" t-esc="odooDevToolsHud.queries"/>
+            <span class="o_odoo_devtools_divider">|</span>
+            <i class="fa fa-clock-o" title="Client elapsed time"/>
+            <span
+                t-att-class="this.odooDevToolsHudTimeClass"
+            >
+                <t t-esc="odooDevToolsHud.time"/>ms
+            </span>
+            <span class="o_odoo_devtools_divider">|</span>
+            <i class="fa fa-server" title="Accumulated server time"/>
+            <span
+                t-att-class="this.odooDevToolsHudServerTimeClass"
+                t-esc="odooDevToolsHud.isLoading ? '...' : odooDevToolsHud.serverTime + 'ms'"
+            />
+            <t t-if="odooDevToolsHud.nplusone">
+                <span class="o_odoo_devtools_divider">|</span>
+                <button
+                    type="button"
+                    class="o_odoo_devtools_nplusone_button"
+                    t-att-title="'Detected ' + odooDevToolsHud.nplusone + ' N+1 query candidate(s)'"
+                    t-on-click="() => this.openOdooDevToolsNPlusOneDetail()"
+                >
+                    N+1 <span t-esc="odooDevToolsHud.nplusone"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

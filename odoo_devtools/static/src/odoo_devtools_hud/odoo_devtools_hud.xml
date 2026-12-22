@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoo_devtools.OdooDevToolsHUD">
+        <div
+            t-att-class="'o_odoo_devtools_strip ' + odooDevToolsThemeClass + ' ' + (odooDevToolsHud.hudCollapsed ? 'o_odoo_devtools_strip--collapsed' : '')"
+        >
+            <div
+                class="o_odoo_devtools_strip_inner"
+            >
+                <div
+                    t-ref="odooDevToolsSwitch"
+                    t-att-class="'o_odoo_devtools_debug_switch ' + (odooDevToolsHud.debugControlsOpen ? 'o_odoo_devtools_debug_switch--open' : '')"
+                >
+                    <button
+                        type="button"
+                        class="o_odoo_devtools_chip o_odoo_devtools_chip--toggle"
+                        t-att-aria-expanded="odooDevToolsHud.debugControlsOpen ? 'true' : 'false'"
+                        t-att-title="'Open debug controls. Sync: ' + odooDevToolsSyncLabel + '. Current mode: ' + odooDevToolsDebugLabel"
+                        t-on-click="() => this.toggleOdooDevToolsControls()"
+                    >
+                        <span
+                            t-if="odooDevToolsRuntimeInfo.pollRuntime"
+                            t-att-class="'o_odoo_devtools_sync_dot ' + odooDevToolsSyncDotClass"
+                            t-att-title="odooDevToolsSyncTitle"
+                        />
+                        <i class="fa fa-sliders"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Debug</span>
+                            <span
+                                class="o_odoo_devtools_value"
+                                t-esc="odooDevToolsDebugLabel"
+                            />
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <span class="o_odoo_devtools_chip_toggle_icon">
+                                <i
+                                    t-att-class="'fa ' + (odooDevToolsHud.debugControlsOpen ? 'fa-chevron-up' : 'fa-chevron-down')"
+                                />
+                            </span>
+                        </span>
+                    </button>
+
+                    <t t-if="odooDevToolsHud.debugControlsOpen">
+                        <div class="o_odoo_devtools_debug_switch_panel">
+                            <div class="o_odoo_devtools_debug_switch_meta">
+                                <div class="o_odoo_devtools_debug_switch_header">
+                                    <span class="o_odoo_devtools_debug_switch_title">Debug Controls</span>
+                                    <span
+                                        t-att-class="'o_odoo_devtools_badge ' + odooDevToolsDevBadgeClass"
+                                        t-att-title="'Current server --dev flags: ' + odooDevToolsDevModeLabel"
+                                    >
+                                        <span class="o_odoo_devtools_badge_key">DEV</span>
+                                        <span class="o_odoo_devtools_badge_value" t-esc="odooDevToolsDevModeLabel"/>
+                                    </span>
+                                    <div class="o_odoo_devtools_help o_odoo_devtools_help--panel">
+                                        <button
+                                            type="button"
+                                            class="o_odoo_devtools_help_trigger"
+                                            aria-label="Debug and dev mode guide"
+                                            title="Debug and dev mode guide"
+                                        >
+                                            <i class="fa fa-question-circle"/>
+                                        </button>
+                                        <div class="o_odoo_devtools_help_popover">
+                                            <div class="o_odoo_devtools_help_title">Debug Mode Guide</div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>debug=1</code>:
+                                                bật technical UI, debug menu và thông tin kỹ thuật để inspect.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>debug=assets</code>:
+                                                dùng khi sửa JS/SCSS/assets frontend; bundle không minify và asset file đổi sẽ được rebuild.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>debug=assets,tests</code>:
+                                                dùng cho test assets, tours và frontend test tooling.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>--dev=xml</code>:
+                                                dùng khi sửa XML/QWeb trong source; Odoo đọc view từ file thay vì DB.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>--dev=reload</code>:
+                                                tự restart server khi source đổi; hiệu quả nhất cho Python nhưng cần watcher như <code>watchdog</code>.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                <code>--dev=qweb</code>, <code>--dev=access</code>:
+                                                dùng khi cần traceback QWeb hoặc access error chi tiết hơn.
+                                            </div>
+                                            <div class="o_odoo_devtools_help_line">
+                                                Đổi Python/model/security/data/manifest:
+                                                vẫn phải restart server, và nhiều trường hợp cần <code>-u module_name</code>.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="o_odoo_devtools_chip_actions o_odoo_devtools_debug_switch_actions">
+                                <button
+                                    type="button"
+                                    t-att-class="'o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label ' + (this.isOdooDevToolsModeActive('') ? 'o_odoo_devtools_chip_action--active' : '')"
+                                    title="Disable debug mode"
+                                    t-on-click="() => this.switchOdooDevToolsMode('')"
+                                >
+                                    Off
+                                </button>
+                                <button
+                                    type="button"
+                                    t-att-class="'o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label ' + (this.isOdooDevToolsModeActive('1') ? 'o_odoo_devtools_chip_action--active' : '')"
+                                    title="Activate debug mode"
+                                    t-on-click="() => this.switchOdooDevToolsMode('1')"
+                                >
+                                    1
+                                </button>
+                                <button
+                                    type="button"
+                                    t-att-class="'o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label ' + (this.isOdooDevToolsModeActive('assets') ? 'o_odoo_devtools_chip_action--active' : '')"
+                                    title="Activate debug with assets"
+                                    t-on-click="() => this.switchOdooDevToolsMode('assets')"
+                                >
+                                    Assets
+                                </button>
+                                <button
+                                    type="button"
+                                    t-att-class="'o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label ' + (this.isOdooDevToolsModeActive('assets,tests') ? 'o_odoo_devtools_chip_action--active' : '')"
+                                    title="Activate tests assets mode"
+                                    t-on-click="() => this.switchOdooDevToolsMode('assets,tests')"
+                                >
+                                    Tests
+                                </button>
+                                <button
+                                    type="button"
+                                    class="o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label"
+                                    title="Regenerate asset bundles and reload"
+                                    t-on-click="() => this.regenerateOdooDevToolsAssets()"
+                                >
+                                    Regen
+                                </button>
+                                <button
+                                    type="button"
+                                    class="o_odoo_devtools_chip_action o_odoo_devtools_chip_action--label"
+                                    title="Run a local ORM search_count loop to test N+1 detection"
+                                    t-on-click="() => this.triggerOdooDevToolsNPlusOneTest()"
+                                >
+                                    N+1
+                                </button>
+                            </span>
+                        </div>
+                    </t>
+                </div>
+
+                <t t-call="odoo_devtools.OdooDevToolsHUDMetric"/>
+
+                <button
+                    type="button"
+                    t-att-class="'o_odoo_devtools_chip o_odoo_devtools_chip--toggle ' + odooDevToolsChatterChipClass"
+                    t-att-title="odooDevToolsChatterTitle"
+                    t-on-click="() => this.toggleOdooDevToolsChatterDisabled()"
+                >
+                    <i t-att-class="odooDevToolsChatterIconClass"/>
+                    <span class="o_odoo_devtools_chip_body">
+                        <span class="o_odoo_devtools_key">Chatter</span>
+                        <span
+                            class="o_odoo_devtools_value"
+                            t-esc="odooDevToolsChatterLabel"
+                        />
+                    </span>
+                </button>
+
+                <t t-if="odooDevToolsHud.model">
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-cube"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Model</span>
+                            <span
+                                class="o_odoo_devtools_value"
+                                t-esc="odooDevToolsHud.model"
+                            />
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open model definition"
+                                t-on-click="() => this.openOdooDevToolsModelRecord()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Copy model name"
+                                t-on-click="() => this.copyOdooDevToolsValue(odooDevToolsHud.model, 'model')"
+                            >
+                                <i class="fa fa-copy"/>
+                            </button>
+                        </span>
+                    </div>
+                </t>
+
+                <t t-if="odooDevToolsHud.view">
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-file-code-o"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">View</span>
+                            <span
+                                class="o_odoo_devtools_value"
+                                t-esc="odooDevToolsHud.view"
+                            />
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open current view definition"
+                                t-on-click="() => this.openOdooDevToolsViewRecord()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open computed arch"
+                                t-on-click="() => this.openOdooDevToolsComputedArch()"
+                            >
+                                <i class="fa fa-code"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Copy resolved view reference"
+                                t-on-click="() => this.copyOdooDevToolsValue(odooDevToolsHud.view, 'view')"
+                            >
+                                <i class="fa fa-copy"/>
+                            </button>
+                        </span>
+                    </div>
+                </t>
+
+                <t t-if="odooDevToolsHud.model">
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-list-alt"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Fields</span>
+                            <span class="o_odoo_devtools_value">Fields</span>
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open model fields"
+                                t-on-click="() => this.openOdooDevToolsFields()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                        </span>
+                    </div>
+
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-filter"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Filters</span>
+                            <span class="o_odoo_devtools_value">Filters</span>
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open filters"
+                                t-on-click="() => this.openOdooDevToolsFilters()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                        </span>
+                    </div>
+                </t>
+
+                <t t-if="odooDevToolsHud.model">
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-search"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Search</span>
+                            <span
+                                class="o_odoo_devtools_value"
+                                t-esc="odooDevToolsHud.search || 'SearchView'"
+                            />
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open current search view definition"
+                                t-on-click="() => this.openOdooDevToolsSearchViewRecord()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Copy resolved search view reference"
+                                t-on-click="() => this.copyOdooDevToolsValue(odooDevToolsHud.search || 'SearchView', 'search view')"
+                            >
+                                <i class="fa fa-copy"/>
+                            </button>
+                        </span>
+                    </div>
+                </t>
+
+                <t t-if="odooDevToolsHud.action">
+                    <div class="o_odoo_devtools_chip o_odoo_devtools_chip--static">
+                        <i class="fa fa-bolt"/>
+                        <span class="o_odoo_devtools_chip_body">
+                            <span class="o_odoo_devtools_key">Action</span>
+                            <span
+                                class="o_odoo_devtools_value"
+                                t-esc="odooDevToolsHud.action"
+                            />
+                        </span>
+                        <span class="o_odoo_devtools_chip_actions">
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Open action definition"
+                                t-on-click="() => this.openOdooDevToolsActionRecord()"
+                            >
+                                <i class="fa fa-bug"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_odoo_devtools_chip_action"
+                                title="Copy action reference"
+                                t-on-click="() => this.copyOdooDevToolsValue(odooDevToolsHud.action, 'action')"
+                            >
+                                <i class="fa fa-copy"/>
+                            </button>
+                        </span>
+                    </div>
+                </t>
+            </div>
+            <button
+                type="button"
+                class="o_odoo_devtools_collapse_toggle"
+                t-att-aria-label="odooDevToolsHud.hudCollapsed ? 'Show Odoo DevTools HUD' : 'Collapse Odoo DevTools HUD'"
+                t-att-aria-expanded="odooDevToolsHud.hudCollapsed ? 'false' : 'true'"
+                t-att-title="odooDevToolsHud.hudCollapsed ? 'Show Odoo DevTools HUD' : 'Collapse Odoo DevTools HUD'"
+                t-on-click="() => this.toggleOdooDevToolsHudCollapsed()"
+            >
+                <i t-att-class="'fa ' + (odooDevToolsHud.hudCollapsed ? 'fa-chevron-down' : 'fa-chevron-up')"/>
+            </button>
+        </div>
+    </t>
+</templates>

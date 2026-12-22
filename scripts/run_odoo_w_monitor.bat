@@ -11,9 +11,6 @@ set "LOG_MONITOR=%~dp0odoo_log_monitor.py"
 set "ODOO_BIN=%ODOO_ROOT%\core\odoo-bin"
 set "ODOO_TITLE=Odoo"
 
-REM ======= Kill Odoo và Log Monitor chạy nền (nếu có) =======
-powershell -Command "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*odoo-bin*' -or $_.CommandLine -like '*odoo_log_monitor.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }"
-
 REM ======= Chuyển đến thư mục Odoo gốc =======
 cd /d "%ODOO_ROOT%"
 
