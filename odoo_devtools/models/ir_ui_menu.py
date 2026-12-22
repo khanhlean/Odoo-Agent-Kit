@@ -1,5 +1,5 @@
 from odoo import api, models
-from odoo.tools import config
+from ..config import mode
 
 
 class IrUiMenu(models.Model):
@@ -8,7 +8,7 @@ class IrUiMenu(models.Model):
     @api.model
     def _visible_menu_ids(self, debug=False):
         visible = super()._visible_menu_ids(debug)
-        if config.get("odoo_devtools_mode", "local") == "local":
+        if mode() == "local":
             return visible
         hidden = set()
         for name in ("menu_odoo_devtools_root", "menu_odoo_devtools_sql_console"):

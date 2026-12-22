@@ -1,0 +1,605 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_devtools
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e-20260819\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-14 16:51+0000\n"
+"PO-Revision-Date: 2026-10-14 16:51+0000\n"
+"Last-Translator: \n"
+"Language-Team: Vietnamese\n"
+"Language: vi_VN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid ". Business actions will use the selected account's permissions."
+msgstr ". Các thao tác sẽ sử dụng quyền của tài khoản được chọn."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "<option value=\"\">Select an account</option>"
+msgstr "<option value=\"\">Chọn tài khoản</option>"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_res_groups
+msgid "Access Groups"
+msgstr "Nhóm quyền"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Account authentication changed. Sign in again."
+msgstr "Thông tin xác thực đã thay đổi. Vui lòng đăng nhập lại."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/controllers/support.py:0
+msgid "Account is not eligible."
+msgstr "Tài khoản không đủ điều kiện để chuyển."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "Account to support"
+msgstr "Tài khoản cần hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields.selection,name:odoo_devtools.selection__odoo_devtools_grant__state__active
+msgid "Active"
+msgstr "Đang hoạt động"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__actor_id
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__actor_id
+msgid "Actor"
+msgstr "Người hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__actor_verifier
+msgid "Actor Verifier"
+msgstr "Mã xác thực người hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__assured_at
+msgid "Assured At"
+msgstr "Thời điểm xác thực trước đây"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_base
+msgid "Base"
+msgstr "Cơ sở"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__binding_hash
+msgid "Binding Hash"
+msgstr "Mã băm liên kết"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Cancel"
+msgstr "Hủy"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__create_uid
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__create_uid
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__create_uid
+msgid "Created by"
+msgstr "Người tạo"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__create_date
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__create_date
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__create_date
+msgid "Created on"
+msgstr "Ngày tạo"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__display_name
+#: model:ir.model.fields,field_description:odoo_devtools.field_ir_http__display_name
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__display_name
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__display_name
+#: model:ir.model.fields,field_description:odoo_devtools.field_res_groups__display_name
+#: model:ir.model.fields,field_description:odoo_devtools.field_res_users__display_name
+msgid "Display Name"
+msgstr "Tên hiển thị"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__date_end
+msgid "End Date"
+msgstr "Ngày kết thúc"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__end_reason
+msgid "End Reason"
+msgstr "Lý do kết thúc"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__ended_at
+msgid "Ended At"
+msgstr "Thời điểm kết thúc"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__event_ids
+msgid "Event"
+msgstr "Sự kiện"
+
+#. module: odoo_devtools
+#: model:ir.actions.server,name:odoo_devtools.expire_sessions_cron_ir_actions_server
+msgid "Expire Support Sessions"
+msgstr "Kết thúc các phiên hỗ trợ hết hạn"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__expires_at
+msgid "Expires At"
+msgstr "Thời điểm hết hạn"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__grant_id
+msgid "Grant"
+msgstr "Phiên hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_ir_http
+msgid "HTTP Routing"
+msgstr "Định tuyến HTTP"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__id
+#: model:ir.model.fields,field_description:odoo_devtools.field_ir_http__id
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__id
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__id
+#: model:ir.model.fields,field_description:odoo_devtools.field_res_groups__id
+#: model:ir.model.fields,field_description:odoo_devtools.field_res_users__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_impersonate_log
+msgid "Impersonate Logs"
+msgstr "Nhật ký chuyển tài khoản"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Invalid support session."
+msgstr "Phiên hỗ trợ không hợp lệ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/controllers/support.py:0
+msgid "Invalid target account."
+msgstr "Tài khoản được chọn không hợp lệ."
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__write_uid
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__write_uid
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__write_uid
+msgid "Last Updated by"
+msgstr "Người cập nhật cuối"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__write_date
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__write_date
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__write_date
+msgid "Last Updated on"
+msgstr "Ngày cập nhật cuối"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/support_http.py:0
+msgid "Legacy support session ended. Sign in again."
+msgstr "Phiên hỗ trợ cũ đã kết thúc. Vui lòng đăng nhập lại."
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__impersonated_partner_id
+msgid "Logged as"
+msgstr "Tài khoản được hỗ trợ"
+
+#. module: odoo_devtools
+#: model:res.groups,name:odoo_devtools.group_manager
+msgid "Manage Support Sessions"
+msgstr "Quản lý phiên hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__model_name
+msgid "Model Name"
+msgstr "Tên mô hình"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "No support session is active."
+msgstr "Không có phiên hỗ trợ đang hoạt động."
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__oca_log_id
+msgid "Oca Log"
+msgstr "Nhật ký chuyển tài khoản"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/support_http.py:0
+msgid "Old browser session ended. Sign in again."
+msgstr "Phiên trình duyệt cũ đã kết thúc. Vui lòng đăng nhập lại."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "Only Odoo or support administrators may change switch permissions."
+msgstr ""
+"Chỉ quản trị viên Odoo hoặc quản trị hỗ trợ được thay đổi quyền chuyển tài "
+"khoản."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "Only Odoo or support administrators may modify switch groups."
+msgstr ""
+"Chỉ quản trị viên Odoo hoặc quản trị hỗ trợ được sửa nhóm quyền chuyển tài "
+"khoản."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Only support administrators can revoke sessions."
+msgstr "Chỉ quản trị hỗ trợ được thu hồi phiên hỗ trợ."
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__operation
+msgid "Operation"
+msgstr "Thao tác"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__origin_hash
+msgid "Origin Hash"
+msgstr "Mã băm phiên gốc"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__record_ids
+msgid "Record"
+msgstr "Bản ghi"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/menu.js:0
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.portal_support_banner
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Return to Original Account"
+msgstr "Trở về tài khoản gốc"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Return to your original account before managing support sessions."
+msgstr "Trở về tài khoản gốc trước khi quản lý phiên hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Return to your original account before switching again."
+msgstr "Trở về tài khoản gốc trước khi chuyển tài khoản khác."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/controllers/support.py:0
+msgid "Return to your original account first."
+msgstr "Vui lòng trở về tài khoản gốc trước."
+
+#. module: odoo_devtools
+#: model:ir.model.fields.selection,name:odoo_devtools.selection__odoo_devtools_grant__state__returned
+msgid "Returned"
+msgstr "Đã trở về"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.grant_list
+msgid "Revoke"
+msgstr "Thu hồi"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.grant_form
+msgid "Revoke Session"
+msgstr "Thu hồi phiên"
+
+#. module: odoo_devtools
+#: model:ir.model.fields.selection,name:odoo_devtools.selection__odoo_devtools_grant__state__revoked
+msgid "Revoked"
+msgstr "Đã thu hồi"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "Search"
+msgstr "Tìm kiếm"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Search name or login"
+msgstr "Tìm theo tên hoặc tên đăng nhập"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/support_http.py:0
+msgid "Security actions are disabled during a support session."
+msgstr "Không được thay đổi bảo mật trong phiên hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/audit.py:0
+msgid "Security configuration cannot be changed during a support session."
+msgstr "Không được sửa cấu hình bảo mật trong phiên hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Select an account before switching."
+msgstr "Vui lòng chọn tài khoản trước khi chuyển."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "Select only one switch scope: Portal, Internal, or All."
+msgstr "Chỉ chọn một phạm vi chuyển tài khoản: Portal, Nội bộ hoặc Tất cả."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid ""
+"Sessions expire after 30 minutes. Return to your original account before "
+"switching again."
+msgstr ""
+"Phiên hết hạn sau 30 phút. Trở về tài khoản gốc trước khi chuyển tài khoản "
+"khác."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "Sign in with your original support account."
+msgstr "Đăng nhập bằng tài khoản hỗ trợ gốc của bạn."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "Signed in as"
+msgstr "Đang đăng nhập bằng"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__date_start
+msgid "Start Date"
+msgstr "Ngày bắt đầu"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "Start Support Session"
+msgstr "Bắt đầu hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__started_at
+msgid "Started At"
+msgstr "Thời điểm bắt đầu"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__state
+msgid "State"
+msgstr "Trạng thái"
+
+#. module: odoo_devtools
+#: model:res.groups.privilege,name:odoo_devtools.privilege_support
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "Support Account Switching"
+msgstr "Quyền chuyển tài khoản hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_devtools_impersonation_event
+msgid "Support Audit Event"
+msgstr "Nhật ký thao tác hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_devtools_impersonation_grant
+msgid "Support Session"
+msgstr "Phiên hỗ trợ"
+
+#. module: odoo_devtools
+#: model:res.groups.privilege,name:odoo_devtools.privilege_management
+msgid "Support Session Management"
+msgstr "Quản lý phiên hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.actions.act_window,name:odoo_devtools.support_action
+#: model:ir.ui.menu,name:odoo_devtools.support_menu
+msgid "Support Sessions"
+msgstr "Các phiên hỗ trợ"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support audit can only be written by the server."
+msgstr "Nhật ký hỗ trợ chỉ được ghi bởi máy chủ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support audit cannot be deleted."
+msgstr "Không được xóa nhật ký hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support audit is immutable."
+msgstr "Nhật ký hỗ trợ không được sửa đổi."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support audit is protected."
+msgstr "Nhật ký hỗ trợ được bảo vệ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support session audit cannot be deleted."
+msgstr "Không được xóa nhật ký phiên hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support session audit is protected."
+msgstr "Nhật ký phiên hỗ trợ được bảo vệ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+#: code:addons/odoo_devtools/models/support_http.py:0
+msgid "Support session ended. Sign in again."
+msgstr "Phiên hỗ trợ đã kết thúc. Vui lòng đăng nhập lại."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.portal_support_banner
+msgid "Support session is active."
+msgstr "Đang trong phiên hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "Support sessions can only be created by the authenticated controller."
+msgstr "Phiên hỗ trợ chỉ được tạo qua bộ điều khiển đã xác thực."
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Switch Account"
+msgstr "Chuyển tài khoản"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/menu.js:0
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Switch Account for Support"
+msgstr "Chuyển tài khoản để hỗ trợ"
+
+#. module: odoo_devtools
+#: model:res.groups,name:odoo_devtools.group_internal
+msgid "Switch Internal Accounts"
+msgstr "Chỉ đổi tài khoản Nội bộ"
+
+#. module: odoo_devtools
+#: model:res.groups,name:odoo_devtools.group_portal
+msgid "Switch Portal Accounts"
+msgstr "Chỉ đổi tài khoản Portal"
+
+#. module: odoo_devtools
+#: model:res.groups,name:odoo_devtools.group_all
+msgid "Switch Portal and Internal Accounts"
+msgstr "Đổi tài khoản Portal và Nội bộ"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid ""
+"Switching affects every tab in this browser. Save your changes before "
+"continuing."
+msgstr ""
+"Chuyển tài khoản ảnh hưởng đến mọi tab của trình duyệt. Hãy lưu thay đổi "
+"trước khi tiếp tục."
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_event__target_id
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__target_id
+msgid "Target"
+msgstr "Tài khoản được hỗ trợ"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__target_verifier
+msgid "Target Verifier"
+msgstr "Mã xác thực tài khoản được hỗ trợ"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/controllers/support.py:0
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "The target account is outside your switch permissions."
+msgstr "Tài khoản được chọn nằm ngoài phạm vi quyền chuyển của bạn."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "This account is inactive, protected, or not eligible for support."
+msgstr ""
+"Tài khoản đã ngừng hoạt động, được bảo vệ hoặc không đủ điều kiện hỗ trợ."
+
+#. module: odoo_devtools
+#: model:ir.model.constraint,message:odoo_devtools.constraint_odoo_devtools_grant_origin_unique
+msgid "This browser session already started support."
+msgstr "Phiên trình duyệt này đã bắt đầu hỗ trợ."
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/models/grant.py:0
+msgid "This browser session is no longer eligible. Sign in again."
+msgstr "Phiên trình duyệt này không còn hợp lệ. Vui lòng đăng nhập lại."
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid ""
+"Unable to switch accounts. Refresh the account list or check your switch "
+"permissions."
+msgstr ""
+"Không thể chuyển tài khoản. Hãy tải lại danh sách hoặc kiểm tra quyền chuyển"
+" tài khoản."
+
+#. module: odoo_devtools
+#: model:ir.model,name:odoo_devtools.model_res_users
+#: model:ir.model.fields,field_description:odoo_devtools.field_impersonate_log__user_id
+msgid "User"
+msgstr "Người dùng"
+
+#. module: odoo_devtools
+#: model:ir.model.fields,field_description:odoo_devtools.field_odoo_devtools_grant__verifier_salt
+msgid "Verifier Salt"
+msgstr "Giá trị bổ sung cho mã xác thực"
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "You are supporting"
+msgstr "Bạn đang hỗ trợ"
+
+#. module: odoo_devtools
+#. odoo-python
+#: code:addons/odoo_devtools/controllers/support.py:0
+#: code:addons/odoo_devtools/models/res_users.py:0
+msgid "You do not have permission to switch accounts."
+msgstr "Bạn không có quyền chuyển tài khoản."
+
+#. module: odoo_devtools
+#: model_terms:ir.ui.view,arch_db:odoo_devtools.support_page
+msgid "as"
+msgstr "bằng tài khoản"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "No matching accounts."
+msgstr "Không có tài khoản phù hợp."
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid "Account"
+msgstr "Tài khoản"
+
+#. module: odoo_devtools
+#. odoo-javascript
+#: code:addons/odoo_devtools/static/src/support_dialog.js:0
+msgid ""
+"Save your changes before switching. This changes the account in all tabs."
+msgstr ""
+"Hãy lưu thay đổi trước khi chuyển. Tài khoản sẽ thay đổi ở tất cả các tab."

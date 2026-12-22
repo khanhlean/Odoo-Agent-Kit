@@ -8,9 +8,7 @@ import { user } from "@web/core/user";
 
 import {
     getOdooDevToolsPayload,
-    getOdooDevToolsSessionInfo,
     isOdooDevToolsEnabled,
-    switchToDebugUser,
 } from "@odoo_devtools/utils/odoo_devtools_utils";
 import { Component } from "@odoo/owl";
 
@@ -47,7 +45,6 @@ function makeSnapshotLines(payload) {
             label: "Debug",
             value: payload.current_debug || snapshot.current_debug || "off",
         },
-        { label: "Default UID", value: payload.default_uid || snapshot.default_uid || "" },
     ];
 }
 
@@ -71,22 +68,7 @@ function odooDevToolsSnapshotItem({ env }) {
     };
 }
 
-function resetToDefaultUserItem() {
-    const sessionInfo = getOdooDevToolsSessionInfo();
-    if (!sessionInfo.switch_enabled || !sessionInfo.default_uid) {
-        return null;
-    }
-    return {
-        type: "item",
-        description: _t("Reset To Default User"),
-        callback: () => switchToDebugUser(sessionInfo.default_uid),
-        sequence: 620,
-        section: "tools",
-    };
-}
-
 registry
     .category("debug")
     .category("default")
-    .add("odoo_devtools_snapshot", odooDevToolsSnapshotItem)
-    .add("odoo_devtools_reset_default_user", resetToDefaultUserItem);
+    .add("odoo_devtools_snapshot", odooDevToolsSnapshotItem);

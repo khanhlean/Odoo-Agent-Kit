@@ -1,0 +1,10 @@
+Odoo DevTools 19.0.3.0.0
+Licensed under the GNU Affero General Public License version 3 (see LICENSE).
+
+Support session functionality adapted by khanhlean, 2026-12-22.
+Includes work derived from OCA/server-auth, impersonate_login
+https://github.com/OCA/server-auth/tree/be44314fac3efd784051466e2fa425cdff03c1fd/impersonate_login
+Copyright 2024 Akretion. License AGPL-3.0 or later.
+Contributors include the Odoo Community Association (OCA).
+Changes include scoped switching, session validation, audit events,
+company restrictions, and integration with the developer HUD.

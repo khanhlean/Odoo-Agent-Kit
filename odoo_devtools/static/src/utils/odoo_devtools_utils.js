@@ -5,7 +5,6 @@ import { rpc } from "@web/core/network/rpc";
 import { session } from "@web/session";
 
 let payloadPromise;
-const DEFAULT_SWITCH_REDIRECT = "/odoo";
 const ODOO_DEVTOOLS_DISABLE_CHATTER_STORAGE_KEY =
     "odoo_devtools.disable_chatter";
 const ODOO_DEVTOOLS_HUD_COLLAPSED_STORAGE_KEY =
@@ -94,23 +93,4 @@ export async function getOdooDevToolsPayload(force = false) {
         payloadPromise = rpc("/odoo_devtools/payload");
     }
     return payloadPromise;
-}
-
-export function switchToDebugUser(userId, redirect = DEFAULT_SWITCH_REDIRECT) {
-    const params = new URLSearchParams({
-        user_id: `${userId}`,
-        redirect,
-    });
-    params.set("csrf_token", odoo.csrf_token);
-    const form = document.createElement("form");
-    form.method = "post";
-    form.action = "/odoo_devtools/switch";
-    for (const [name, value] of params) {
-        const input = document.createElement("input");
-        Object.assign(input, { type: "hidden", name, value });
-        form.append(input);
-    }
-    document.body.append(form);
-    form.submit();
-    form.remove();
 }

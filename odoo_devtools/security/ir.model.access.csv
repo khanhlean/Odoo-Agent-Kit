@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_support_grant,support session manager,model_devtools_impersonation_grant,group_manager,1,0,0,0
+access_support_event,support audit manager,model_devtools_impersonation_event,group_manager,1,0,0,0
+access_impersonate_log,impersonate log manager,model_devtools_impersonate_log,group_manager,1,0,0,0
