@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 
-import hashlib
 import re
 import threading
 import time
@@ -65,18 +64,13 @@ def _params_preview(params):
     return _safe_preview(items)
 
 
-def _params_hash(params):
-    preview = _params_preview(params)
-    return hashlib.sha1(preview.encode("utf-8", "replace")).hexdigest()
-
-
 class QueryGroup:
     def __init__(self, signature, table, max_param_samples):
         self.signature = signature
         self.table = table
         self.count = 0
         self.total_ms = 0.0
-        self.param_hashes = set()
+        self.param_previews = set()
         self.sample_params = []
         self.max_param_samples = max_param_samples
 
@@ -84,8 +78,7 @@ class QueryGroup:
         self.count += 1
         self.total_ms += max(float(delay or 0), 0.0) * 1000
 
-        param_hash = _params_hash(params)
-        self.param_hashes.add(param_hash)
+        self.param_previews.add(_params_preview(params))
 
         if len(self.sample_params) < self.max_param_samples:
             preview = _params_preview(params)
@@ -93,14 +86,14 @@ class QueryGroup:
                 self.sample_params.append(preview)
 
     def is_nplusone(self, min_count, min_distinct_params):
-        return self.count >= min_count and len(self.param_hashes) >= min_distinct_params
+        return self.count >= min_count and len(self.param_previews) >= min_distinct_params
 
     def to_dict(self):
         return {
             "signature": self.signature,
             "table": self.table,
             "count": self.count,
-            "distinct_params": len(self.param_hashes),
+            "distinct_params": len(self.param_previews),
             "total_ms": round(self.total_ms, 2),
             "sample_params": list(self.sample_params),
         }
