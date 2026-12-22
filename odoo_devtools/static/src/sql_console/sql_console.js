@@ -137,7 +137,7 @@ export class SqlConsole extends Component {
         // Allow Ctrl + Enter (or Cmd + Enter) or Alt + E to execute at any time
         if ((cmdOrCtrl && key === "enter") || (ev.altKey && key === "e")) {
             ev.preventDefault();
-            this.execute();
+            void this.execute(); // execute() handles its own errors.
             return;
         }
 

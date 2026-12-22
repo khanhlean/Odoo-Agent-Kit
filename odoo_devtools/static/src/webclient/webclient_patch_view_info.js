@@ -254,7 +254,8 @@ export const odooDevToolsViewInfoMethods = {
         };
 
         if (debugInfo.viewId) {
-            this._odooDevToolsApplyDebugViewTarget("view", {
+            // getViewTechnicalInfo() handles RPC failures.
+            void this._odooDevToolsApplyDebugViewTarget("view", {
                 ...detailBase,
                 rawArch: debugInfo.viewRawArch,
                 viewId: debugInfo.viewId,
@@ -262,7 +263,7 @@ export const odooDevToolsViewInfoMethods = {
         }
 
         if (debugInfo.searchViewId) {
-            this._odooDevToolsApplyDebugViewTarget("search", {
+            void this._odooDevToolsApplyDebugViewTarget("search", {
                 ...detailBase,
                 rawArch: debugInfo.searchRawArch,
                 viewId: debugInfo.searchViewId,

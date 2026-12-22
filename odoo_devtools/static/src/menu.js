@@ -43,7 +43,7 @@ registry.category('services').add('devtools_support_banner', {
         link.href = '#';
         link.addEventListener('click', (event) => {
             event.preventDefault();
-            returnToOriginalAccount();
+            void returnToOriginalAccount(); // Odoo's global handler reports failures.
         });
         link.textContent = _t('Return to Original Account');
         banner.append(text, link);
