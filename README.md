@@ -4,13 +4,13 @@ Find repeated SQL queries while working in Odoo 19. The in-browser HUD shows req
 
 > Formerly `Odoo-Devtool`; old links redirect here.
 
-![Odoo](https://img.shields.io/badge/Odoo-19.0-714B67) ![License](https://img.shields.io/badge/license-LGPL--3-blue)
+![Odoo](https://img.shields.io/badge/Odoo-19.0-714B67) ![License](https://img.shields.io/badge/addon-AGPL--3-blue)
 
 ## What's inside
 
 | Path | What it is |
 |---|---|
-| [`odoo_devtools/`](odoo_devtools/) | Odoo addon: debug HUD, SQL console, fast login/switch, local DB neutralization |
+| [`odoo_devtools/`](odoo_devtools/) | Odoo addon: debug HUD, SQL console, local DB neutralization |
 | [`scripts/odoo_log_monitor.py`](scripts/odoo_log_monitor.py) | Tails `odoo.log` with colors and filters; can launch Odoo itself and optionally truncate the log |
 | [`scripts/run_odoo_w_monitor.bat`](scripts/run_odoo_w_monitor.bat) | Windows launcher: starts Odoo through the monitor in a new window |
 
@@ -26,16 +26,16 @@ Planned, not implemented yet.
 
 ## `odoo_devtools` addon
 
-> **Development only.** Local mode supports optional passwordless login and SQL. [Staging mode](odoo_devtools/README.md#staging) limits the HUD to administrators. Never deploy to production.
+> **Development only.** Local mode offers an administrator SQL console. [Staging mode](odoo_devtools/README.md#staging) limits the HUD to administrators. Never deploy to production.
 
 ### Highlights
 
 - **Debug HUD under the navbar** – SQL query count, N+1 candidates, client time vs. server time (`X-Odoo-Duration-ms`), current model / view / search view / action, with shortcuts to View, Computed Arch, Fields, Filters…
 - **N+1 detection** – groups repeated `SELECT` signatures with different params within one request; details stay in memory with a short TTL and load on demand.
-- **Fast login & user switching** – auto login as a default user, user list on `/web/login`, switcher in the user menu, `debug=1` added automatically.
 - **Optional install hook** – neutralizes a named local database and disables scheduled actions on first install. Isolate restored databases before starting Odoo.
 - **Runtime sync indicator** – shows `LIVE` / `RELOAD` when the server code or assets changed since the tab was opened.
 - **Chatter toggle** – turn off chatter loading on form views (per browser) to focus on the view you are debugging.
+- **Support sessions** – authenticated, scoped account switching with a return banner, expiry and operator audit. [Setup](odoo_devtools/README.md#support-sessions)
 - **SQL console** – run queries from the backend, admins only, only while `odoo_devtools` is on.
 
 ### Install
@@ -53,12 +53,9 @@ Planned, not implemented yet.
    odoo_devtools_neutralize = False
    odoo_devtools_allow_db_update = False
    odoo_devtools_runtime_sync = True
-   odoo_devtools_auto = False
-   odoo_devtools_show_portal = False
-   odoo_devtools_switch = False
    ```
 
-   Replace `my_dev_db` with the exact database name. Use a single-user machine without a reverse proxy. Keep local mode off shared networks. Version 19.0.2 requires this database setting even on upgrade. Passwordless login requires explicit `odoo_devtools_switch = True`. Keep it off unless you trust every local client.
+   Replace `my_dev_db` with the exact database name. Use local mode on a single-user machine without a reverse proxy.
 3. Install the module **Odoo DevTools** from Apps (or `-i odoo_devtools`).
 
 Full feature and architecture notes: [`odoo_devtools/README.md`](odoo_devtools/README.md).
@@ -85,7 +82,7 @@ On Windows, edit the variables at the top of `scripts/run_odoo_w_monitor.bat` (`
 
 ## Compatibility
 
-- `odoo_devtools` targets **Odoo 19.0** and depends only on Community modules (`web`, `mail`, `html_editor`).
+- `odoo_devtools` targets **Odoo 19.0** and depends only on Community modules (`web`, `mail`, `html_editor`, `portal`).
 - Log monitor: Python 3.7+, standard library only.
 
 ## Contributing
@@ -94,4 +91,4 @@ Issues and pull requests are welcome. Please describe your Odoo version and incl
 
 ## License
 
-[LGPL-3.0](https://www.gnu.org/licenses/lgpl-3.0.html), as declared in the addon manifest.
+The addon is licensed under [AGPL-3.0](odoo_devtools/LICENSE). See [NOTICE](odoo_devtools/NOTICE) for attribution. The standalone scripts use [LGPL-3.0](LICENSE).

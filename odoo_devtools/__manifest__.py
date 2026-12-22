@@ -2,15 +2,19 @@
 {
     "name": "Odoo DevTools",
     "summary": "Development and staging tools for Odoo 19",
-    "version": "19.0.2.0.0",
+    "version": "19.0.3.0.0",
     "category": "Tools",
-    "depends": ["web", "mail", "html_editor"],
+    "depends": ["web", "mail", "html_editor", "portal"],
     "data": [
-        "views/web_login_templates.xml",
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "views/support_views.xml",
         "views/sql_console_views.xml",
     ],
     "assets": {
         "web.assets_backend": [
+            "odoo_devtools/static/src/support_dialog.js",
+            "odoo_devtools/static/src/menu.js",
             "odoo_devtools/static/src/utils/*.js",
             "odoo_devtools/static/src/sql_console/*.js",
             "odoo_devtools/static/src/sql_console/*.xml",
@@ -32,7 +36,6 @@
             "odoo_devtools/static/src/webclient/*.xml",
 
             "odoo_devtools/static/src/webclient/user_menu/*.js",
-            "odoo_devtools/static/src/webclient/user_menu/*.xml",
 
             "odoo_devtools/static/src/webclient/navbar/*.scss",
         ],
@@ -44,6 +47,6 @@
     "post_init_hook": "post_init_hook",
     "installable": True,
     "application": True,
-    "license": "LGPL-3",
+    "license": "AGPL-3",
     "author": "khanhlean",
 }

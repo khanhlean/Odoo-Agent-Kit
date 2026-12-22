@@ -3,7 +3,7 @@
 import logging
 
 from odoo.modules.neutralize import neutralize_database
-from odoo.tools import config
+from .config import database_matches, get_bool, mode
 from odoo.tools.misc import str2bool
 
 from . import controllers
@@ -18,11 +18,7 @@ def apply_odoo_devtools_neutralization(env):
     for local debug databases. The neutralization is intentionally applied once
     because Odoo's SQL scripts are not fully idempotent.
     """
-    if config.get("odoo_devtools_mode", "local") != "local":
-        return False
-    if env.cr.dbname != config.get("odoo_devtools_database") or not str2bool(
-        str(config.get("odoo_devtools_neutralize")), False
-    ):
+    if mode() != "local" or not database_matches(env) or not get_bool("odoo_devtools_neutralize"):
         return False
 
     ir_config = env["ir.config_parameter"].sudo()

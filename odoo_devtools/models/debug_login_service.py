@@ -5,10 +5,10 @@ import os
 from datetime import datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from odoo import api, models, SUPERUSER_ID
+from odoo import api, models
 from odoo.http import request
 from odoo.tools import config
-from odoo.tools.misc import str2bool
+from ..config import database_matches, get_bool, mode
 
 from ..query_trace import get_nplusone_probe_ids
 
@@ -26,33 +26,6 @@ class OdooDevToolsService(models.AbstractModel):
     _FIRST_DEBUG_DONE_SESSION_KEY = "odoo_devtools_first_debug_done"
 
     @api.model
-    def _get_config_value(self, *keys):
-        for key in keys:
-            if not key:
-                continue
-            value = config.get(key)
-            if value not in (None, ""):
-                return value
-        return None
-
-    @api.model
-    def _get_bool_config(self, *keys, default=False):
-        value = self._get_config_value(*keys)
-        if value is None:
-            return default
-        return str2bool(str(value), default)
-
-    @api.model
-    def _get_int_config(self, *keys, default=0):
-        value = self._get_config_value(*keys)
-        if value is None:
-            return default
-        try:
-            return int(value)
-        except (TypeError, ValueError):
-            return default
-
-    @api.model
     def _is_loopback_address(self, remote_addr):
         if not remote_addr:
             return False
@@ -62,15 +35,15 @@ class OdooDevToolsService(models.AbstractModel):
             return remote_addr == "localhost"
 
     @api.model
-    def is_enabled(self):
-        return self._get_bool_config(
+    def _is_enabled(self):
+        return get_bool(
             "odoo_devtools",
             "odoo_devtools_login",
             default=False,
         )
 
     @api.model
-    def is_local_request(self):
+    def _is_local_request(self):
         if not request or config.get("proxy_mode"):
             return False
         for header in request.httprequest.headers.keys():
@@ -83,62 +56,20 @@ class OdooDevToolsService(models.AbstractModel):
         return self._is_loopback_address(remote_addr)
 
     @api.model
-    def is_available(self):
-        return config.get("odoo_devtools_mode", "local") == "local" and (
-            self.is_enabled() and self.is_local_request() and self._database_matches()
-        )
-
-    @api.model
-    def _database_matches(self):
-        return (
-            self.env.cr.dbname == config.get("odoo_devtools_database")
+    def _is_available(self):
+        return mode() == "local" and (
+            self._is_enabled() and self._is_local_request() and database_matches(self.env)
         )
 
     @api.model
     def _hud_available(self):
-        if not self.env.uid or not self.is_enabled() or not self._database_matches():
+        if not self.env.uid or not self._is_enabled() or not database_matches(self.env):
             return False
         if not self.env.user.has_group("base.group_system"):
             return False
-        if config.get("odoo_devtools_mode") == "staging":
+        if mode() == "staging":
             return True
-        return self.is_available()
-
-    @api.model
-    def is_switch_enabled(self):
-        return self._get_bool_config(
-            "odoo_devtools_switch",
-            "odoo_devtools_login_switch",
-            default=False,
-        )
-
-    @api.model
-    def is_switch_available(self):
-        return self.is_available() and self.is_switch_enabled()
-
-    @api.model
-    def get_default_uid(self):
-        return self._get_int_config(
-            "odoo_devtools_default_uid",
-            "odoo_devtools_login_default_uid",
-            default=2,
-        )
-
-    @api.model
-    def is_auto_login_enabled(self):
-        return self.is_switch_available() and self._get_bool_config(
-            "odoo_devtools_auto",
-            "odoo_devtools_login_auto",
-            default=False,
-        )
-
-    @api.model
-    def show_portal_users(self):
-        return self._get_bool_config(
-            "odoo_devtools_show_portal",
-            "odoo_devtools_login_show_portal",
-            default=True,
-        )
+        return self._is_available()
 
     @api.model
     def _is_backend_path(self, path):
@@ -151,7 +82,7 @@ class OdooDevToolsService(models.AbstractModel):
 
     @api.model
     def _apply_first_login_debug(self, location):
-        if not self.is_available() or not request:
+        if not self._is_available() or not request:
             return location
 
         if request.session.get(self._FIRST_DEBUG_DONE_SESSION_KEY):
@@ -176,71 +107,6 @@ class OdooDevToolsService(models.AbstractModel):
         )
 
     @api.model
-    def _format_user(self, user, is_superuser=False):
-        return {
-            "id": user.id,
-            "name": (
-                f"Superuser - {user.name or user.login}"
-                if is_superuser
-                else (user.name or user.login)
-            ),
-            "login": user.login,
-            "label": f"{user.name or user.login} ({user.login})",
-            "current": bool(request and request.session.uid == user.id),
-            "user_type": "portal" if user.share else "internal",
-        }
-
-    @api.model
-    def _get_internal_users(self):
-        users = self.env["res.users"].sudo().search(
-            [
-                ("active", "=", True),
-                ("share", "=", False),
-            ],
-            order="name, login",
-        )
-        return [self._format_user(u) for u in users if u.id != SUPERUSER_ID]
-
-    @api.model
-    def _get_portal_users(self):
-        if not self.show_portal_users():
-            return []
-
-        portal_group = self.env.ref("base.group_portal", raise_if_not_found=False)
-        if not portal_group:
-            return []
-
-        users = self.env["res.users"].sudo().search(
-            [
-                ("active", "=", True),
-                ("share", "=", True),
-                ("group_ids", "in", portal_group.ids),
-            ],
-            order="name, login",
-        )
-        return [self._format_user(user) for user in users]
-
-    @api.model
-    def _get_switchable_user(self, user_id):
-        try:
-            user_id = int(user_id)
-        except (TypeError, ValueError):
-            return self.env["res.users"]
-
-        user = self.env["res.users"].sudo().browse(user_id).exists()
-        if not user or user.id == SUPERUSER_ID or not user.active:
-            return self.env["res.users"]
-
-        if not user.share:
-            return user
-
-        portal_group = self.env.ref("base.group_portal", raise_if_not_found=False)
-        if self.show_portal_users() and portal_group and portal_group in user.group_ids:
-            return user
-
-        return self.env["res.users"]
-
-    @api.model
     def _get_snapshot(self):
         if not request or not request.session.uid:
             return {}
@@ -257,7 +123,6 @@ class OdooDevToolsService(models.AbstractModel):
             "current_company": user.company_id.name if user._is_internal() and user.company_id else "",
             "allowed_companies": companies.mapped("name"),
             "current_debug": request.session.debug or "",
-            "default_uid": self.get_default_uid(),
         }
 
     @api.model
@@ -280,12 +145,12 @@ class OdooDevToolsService(models.AbstractModel):
         )
 
     @api.model
-    def is_runtime_sync_enabled(self):
-        return self._get_bool_config("odoo_devtools_runtime_sync", default=True)
+    def _is_runtime_sync_enabled(self):
+        return get_bool("odoo_devtools_runtime_sync", default=True)
 
     @api.model
     def _get_runtime_payload(self):
-        if config.get("odoo_devtools_mode") == "staging":
+        if mode() == "staging":
             return {"poll_runtime": False, "current_debug": request.session.debug if request else ""}
         dev_mode = [
             mode for mode in dict.fromkeys(config["dev_mode"]) if mode and mode != "all"
@@ -298,7 +163,7 @@ class OdooDevToolsService(models.AbstractModel):
             "boot_started_label": ODOO_DEVTOOLS_BOOT_STARTED_AT_LABEL,
             "runtime_token": ODOO_DEVTOOLS_RUNTIME_TOKEN,
             "assets_token": self._get_assets_token(),
-            "poll_runtime": self.is_runtime_sync_enabled(),
+            "poll_runtime": self._is_runtime_sync_enabled(),
         }
 
     @api.model
@@ -308,37 +173,15 @@ class OdooDevToolsService(models.AbstractModel):
             return {"enabled": False}
         return {
             "enabled": enabled,
-            "switch_enabled": self.is_switch_available(),
-            "default_uid": self.get_default_uid(),
             **self._get_runtime_payload(),
         }
-
-    @api.model
-    def _get_payload(self):
-        enabled = self.is_available()
-        switch_enabled = self.is_switch_available()
-        return {
-            "enabled": enabled,
-            "switch_enabled": switch_enabled,
-            "default_uid": self.get_default_uid(),
-            **self._get_runtime_payload(),
-            "show_portal": self.show_portal_users(),
-            "internal_users": self._get_internal_users() if switch_enabled else [],
-            "portal_users": self._get_portal_users() if switch_enabled else [],
-            "snapshot": self._get_snapshot() if enabled else {},
-        }
-
-    @api.model
-    def _get_login_page_context(self):
-        payload = self._get_payload()
-        payload["auto_login"] = self.is_auto_login_enabled()
-        return payload
 
     @api.model
     def _get_backend_menu_payload(self):
-        if config.get("odoo_devtools_mode") == "staging":
-            return self._get_session_payload()
-        return self._get_payload()
+        payload = self._get_session_payload()
+        if self._is_available():
+            payload["snapshot"] = self._get_snapshot()
+        return payload
 
     @api.model
     def _run_nplusone_probe(self):

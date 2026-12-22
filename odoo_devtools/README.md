@@ -24,14 +24,22 @@ odoo_devtools_database = my_dev_db
 odoo_devtools_neutralize = False
 odoo_devtools_allow_db_update = False
 odoo_devtools_runtime_sync = True
-odoo_devtools_auto = False
-odoo_devtools_show_portal = False
-odoo_devtools_switch = False
 ```
 
-Replace `my_dev_db` with the exact database name. Use a single-user machine without a reverse proxy. Keep local mode off shared networks. Version 19.0.2 requires this database setting even on upgrade. Passwordless login requires explicit `odoo_devtools_switch = True`. Keep it off unless you trust every local client.
 
 The SQL console is available to administrators (`base.group_system`) only, and only while `odoo_devtools` is on.
+
+Replace `my_dev_db` with the exact database name. Use local mode on an isolated, single-user machine without a reverse proxy. After the first local login the backend redirect enables `debug=1`.
+
+## Support sessions
+
+Version 19.0.3 removes auto-login and the passwordless switch endpoint. Upgrade the addon before serving requests so Odoo removes its previous login view. The old flags are ignored.
+
+1. Set the mode and exact database above. Assign a trusted operator one scope under Support Account Switching (Portal, Internal, or All). Session managers have database-wide audit access across all companies. Assign that permission only to trusted administrators.
+2. Sign in normally. Open **Switch Account for Support** from the user menu. The target must be active and within the operator's companies. Protected administrators and other operators are excluded. Internal targets must have a subset of the operator's groups. The target's own contact profile is protected during the session.
+3. Use **Return to Original Account** in the banner or menu. A session expires after 30 minutes and a manager can revoke it from **Support Sessions**. Business records retain the target as author. The support audit records the operator separately.
+
+When another provider registers `impersonate.log`, the built-in switch is disabled. Existing grants and groups belong to that provider.
 
 ## Staging
 
@@ -43,7 +51,7 @@ odoo_devtools_mode = staging
 odoo_devtools_database = my_staging_db
 ```
 
-Only authenticated Settings administrators see the HUD. The SQL console, passwordless switching, probe and install-time neutralization stay disabled even if their flags are set. Account delegation belongs to a separate authenticated impersonation addon. HUD access follows the effective user. Query counts work across workers, but trace details are held in memory on the worker that served the request.
+Only authenticated Settings administrators see the HUD. The SQL console, probe and install-time neutralization stay disabled even if their flags are set. HUD access follows the effective user. Query counts work across workers, but trace details are held in memory on the worker that served the request.
 
 ## Current Features
 
@@ -56,20 +64,11 @@ Only authenticated Settings administrators see the HUD. The SQL console, passwor
 
 Administrators can run one cursor-compatible query at a time. The default uses a separate read-only transaction with a five-second statement timeout and returns up to 500 rows. Embedded semicolons are rejected. Use a restricted PostgreSQL account. Read-only transactions do not isolate all function side effects. Enabling `odoo_devtools_allow_db_update` commits statements independently of the Odoo request.
 
-### Fast login and user switching
-
-- Auto login with `default_uid`
-- Adds `debug=1` on the first backend redirect when needed
-- Supports quick internal-user switching from `/web/login`
-- Can expose portal users when configured
-- Adds quick switch actions in the backend user menu
-
 ### Session payload and runtime context
 
 - Injects `odoo_devtools` into frontend session payloads
 - Exposes:
   - `enabled`
-  - `default_uid`
   - `current_debug`
   - `dev_mode`
   - `runtime_token`
@@ -110,9 +109,9 @@ Administrators can run one cursor-compatible query at a time. The default uses a
 ### Backend
 
 - `controllers/debug_login.py`
-  Login, switch, payload, runtime, and view-info endpoints
+  Payload, runtime, and view-info endpoints
 - `models/debug_login_service.py`
-  Shared service for config, users, snapshot, payload, and runtime
+  Shared service for the HUD, snapshot, payload and runtime
 - `models/ir_http.py`
   Session payload injection, response headers for metrics/runtime tracking, and lightweight N+1 query candidate tracing
 - `query_trace.py`
