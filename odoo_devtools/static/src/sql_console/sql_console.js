@@ -134,14 +134,14 @@ export class SqlConsole extends Component {
         const cmdOrCtrl = isMac ? ev.metaKey : ev.ctrlKey;
         const key = (ev.key || "").toLowerCase();
 
-        // Cho phép bấm Ctrl + Enter (hoặc Cmd + Enter) hoặc Alt + E để Execute bất cứ lúc nào
+        // Allow Ctrl + Enter (or Cmd + Enter) or Alt + E to execute at any time
         if ((cmdOrCtrl && key === "enter") || (ev.altKey && key === "e")) {
             ev.preventDefault();
             this.execute();
             return;
         }
 
-        // Bấm Alt + R để Clear
+        // Press Alt + R to clear
         if (ev.altKey && key === "r") {
             ev.preventDefault();
             this.clear();

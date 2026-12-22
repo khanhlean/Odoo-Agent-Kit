@@ -65,31 +65,31 @@
                                             <div class="o_odoo_devtools_help_title">Debug Mode Guide</div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>debug=1</code>:
-                                                bật technical UI, debug menu và thông tin kỹ thuật để inspect.
+                                                Enable the technical interface, debug menu, and inspection details.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>debug=assets</code>:
-                                                dùng khi sửa JS/SCSS/assets frontend; bundle không minify và asset file đổi sẽ được rebuild.
+                                                Use when editing frontend assets. Bundles are not minified and changed assets are rebuilt.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>debug=assets,tests</code>:
-                                                dùng cho test assets, tours và frontend test tooling.
+                                                Enable test assets, tours, and frontend test tools.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>--dev=xml</code>:
-                                                dùng khi sửa XML/QWeb trong source; Odoo đọc view từ file thay vì DB.
+                                                Read XML and QWeb views from source files.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>--dev=reload</code>:
-                                                tự restart server khi source đổi; hiệu quả nhất cho Python nhưng cần watcher như <code>watchdog</code>.
+                                                Restart the server when source files change. Python changes require a watcher such as <code>watchdog</code>.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
                                                 <code>--dev=qweb</code>, <code>--dev=access</code>:
-                                                dùng khi cần traceback QWeb hoặc access error chi tiết hơn.
+                                                Show detailed QWeb tracebacks or access errors.
                                             </div>
                                             <div class="o_odoo_devtools_help_line">
-                                                Đổi Python/model/security/data/manifest:
-                                                vẫn phải restart server, và nhiều trường hợp cần <code>-u module_name</code>.
+                                                Changes to Python, models, security, data, or manifests:
+                                                Restart the server. Many changes also require <code>-u module_name</code>.
                                             </div>
                                         </div>
                                     </div>

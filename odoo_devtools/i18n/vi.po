@@ -603,3 +603,43 @@ msgid ""
 "Save your changes before switching. This changes the account in all tabs."
 msgstr ""
 "Hãy lưu thay đổi trước khi chuyển. Tài khoản sẽ thay đổi ở tất cả các tab."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Enable the technical interface, debug menu, and inspection details."
+msgstr "bật technical UI, debug menu và thông tin kỹ thuật để inspect."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Use when editing frontend assets. Bundles are not minified and changed assets are rebuilt."
+msgstr "dùng khi sửa JS/SCSS/assets frontend; bundle không minify và asset file đổi sẽ được rebuild."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Enable test assets, tours, and frontend test tools."
+msgstr "dùng cho test assets, tours và frontend test tooling."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Read XML and QWeb views from source files."
+msgstr "dùng khi sửa XML/QWeb trong source; Odoo đọc view từ file thay vì DB."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Restart the server when source files change. Python changes require a watcher such as"
+msgstr "tự restart server khi source đổi; hiệu quả nhất cho Python nhưng cần watcher như"
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Show detailed QWeb tracebacks or access errors."
+msgstr "dùng khi cần traceback QWeb hoặc access error chi tiết hơn."
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Changes to Python, models, security, data, or manifests:"
+msgstr "Đổi Python/model/security/data/manifest:"
+
+#. module: odoo_devtools
+#: code:addons/odoo_devtools/static/src/odoo_devtools_hud/odoo_devtools_hud.xml:0
+msgid "Restart the server. Many changes also require"
+msgstr "vẫn phải restart server, và nhiều trường hợp cần"

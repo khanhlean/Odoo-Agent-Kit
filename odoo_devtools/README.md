@@ -31,6 +31,10 @@ The SQL console is available to administrators (`base.group_system`) only, and o
 
 Replace `my_dev_db` with the exact database name. Use local mode on an isolated, single-user machine without a reverse proxy. After the first local login the backend redirect enables `debug=1`.
 
+## Language
+
+The interface uses English source strings. Vietnamese translations are provided in `i18n/vi.po` and follow the user’s Odoo language setting.
+
 ## Support sessions
 
 Version 19.0.3 removes auto-login and the passwordless switch endpoint. Upgrade the addon before serving requests so Odoo removes its previous login view. The old flags are ignored.
