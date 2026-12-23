@@ -22,6 +22,7 @@ TIMEOUT = 900
 RECORD = re.compile(r"^(?=\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d+ )", re.M)
 STARTED = re.compile(r": Starting (\w+\.\w+) \.\.\.")
 SKIPPED = re.compile(r": skipped (.+?) : ")
+FINISHED = re.compile(r": \d+ failed, \d+ error\(s\) of (\d+) tests when loading database")
 BROKEN = re.compile(r": (FAIL|ERROR): (?:Subtest )?(.+)")
 
 
@@ -32,6 +33,7 @@ class Result:
     skipped: list = field(default_factory=list)
     failed: dict = field(default_factory=dict)
     errors: dict = field(default_factory=dict)
+    finished: int | None = None  # number of tests in Odoo's final summary
 
 
 def parse_log(log, returncode):
@@ -42,12 +44,15 @@ def parse_log(log, returncode):
             result.started.append(match[1])
         elif match := SKIPPED.search(head):
             result.skipped.append(match[1])
+        elif match := FINISHED.search(head):
+            result.finished = int(match[1])
         elif match := BROKEN.search(head):
             name = re.match(r"\w+\.\w+", match[2])
             broken = result.failed if match[1] == "FAIL" else result.errors
             key = name[0] if name else match[2]
             # Keep only the message: the traceback also quotes the source of the assertion.
-            broken[key] = broken.get(key, "") + record.rpartition("AssertionError: ")[2]
+            broken[key] = broken.get(key, "") + "".join(
+                record.split("\nAssertionError: ")[1:])
     return result
 
 
@@ -59,6 +64,8 @@ def judge(result, expected_ids, fails):
     # Odoo reports success when 0 tests ran, so compare the ids instead of trusting the exit code.
     if sorted(result.started) != sorted(expected_ids):
         problems.append(f"tests run {sorted(result.started)}, expected {sorted(expected_ids)}")
+    if result.finished != len(expected_ids):
+        problems.append(f"Odoo's final summary counts {result.finished} tests: the run did not end normally")
     if result.skipped:
         problems.append(f"skipped {result.skipped}")
     if result.errors:
@@ -121,8 +128,12 @@ class Runner:
             self.created.append(db)
 
     def drop_created(self):
-        for db in self.created:
-            subprocess.run(["dropdb", "--if-exists", "--force", db], check=True)
+        left = [
+            db for db in self.created
+            if subprocess.run(["dropdb", "--if-exists", "--force", db]).returncode
+        ]
+        if left:
+            raise RuntimeError(f"databases not dropped: {left}")
 
     def run_odoo(self, db, *args):
         # Odoo opens its HTTP port whenever tests run, even with --no-http.
