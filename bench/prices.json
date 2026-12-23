@@ -1,0 +1,7 @@
+{
+  "date": "2026-12-10",
+  "currency": "USD per million tokens",
+  "models": {
+    "claude-sonnet-5-6": {"input": 2.0, "cache_write": 2.5, "cache_read": 0.1, "output": 10.0}
+  }
+}

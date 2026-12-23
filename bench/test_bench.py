@@ -3,7 +3,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from bench import Runner, judge, parse_log
+from bench import Runner
+from grading import judge, parse_log
 
 LINE = "2026-01-01 00:00:00,000 1 {} db odoo.addons.m.tests.test_m: {}\n"
 START_A, START_B = LINE.format("INFO", "Starting T.test_a ..."), LINE.format("INFO", "Starting T.test_b ...")

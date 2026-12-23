@@ -1,0 +1,3 @@
+# Scored cases stay private until the main run is over.
+cases/M*/
+results/

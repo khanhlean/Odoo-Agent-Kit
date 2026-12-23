@@ -54,4 +54,18 @@ jobs:
             -e PGHOST=postgres -e PGUSER=odoo -e PGPASSWORD=ci \
             -v "$PWD/bench:/bench:ro" odoo:19.0 bash -ec '
               apt-get update -qq && apt-get install -yqq git >/dev/null
-              su -s /bin/bash odoo -c "python3 -B /bench/test_bench.py && python3 /bench/bench.py validate --verbose"'
+              su -s /bin/bash odoo -c "cd /bench && python3 -B -m unittest test_bench test_harness && python3 -B bench.py validate --verbose"'
+
+  bench-harness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run the harness against a scripted model
+        working-directory: bench
+        run: |
+          pip install -q -r requirements.txt
+          docker pull -q odoo:19.0 && docker pull -q postgres:16
+          python3 -B test_e2e.py

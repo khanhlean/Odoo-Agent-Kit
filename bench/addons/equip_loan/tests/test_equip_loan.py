@@ -1,3 +1,4 @@
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
 
@@ -34,3 +35,19 @@ class TestEquipLoan(TransactionCase):
             self.env, "other_user", company_id=other.id, company_ids=[(6, 0, other.ids)]
         )
         self.assertFalse(self.env["equip.loan"].with_user(user).search([("id", "=", self.loan.id)]))
+
+    def test_recount_adds_history(self):
+        self.loan.line_ids.quantity_returned = 2
+        self.drill.action_recount()
+        self.assertEqual(self.drill.quantity_out, 0)
+        self.assertTrue(self.drill.recount_ids)
+
+    def test_reminder_is_queued(self):
+        self.loan.partner_id.email = "borrower@example.com"
+        self.loan.action_send_reminder()
+        self.assertTrue(self.loan.reminder_date)
+        self.assertEqual(self.env["mail.mail"].search_count([("email_to", "=", "borrower@example.com")]), 1)
+
+    def test_reminder_button_without_email(self):
+        with self.assertRaises(UserError):
+            self.loan.action_send_reminder()
