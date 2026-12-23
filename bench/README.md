@@ -65,6 +65,6 @@ One attempt stops at 40 turns, 30 minutes or 1 USD (`--max-steps`, `--max-minute
 | `rejected` | The files could not be graded |
 | `infra` | API, Docker or harness trouble. Reported apart, never counted against the model |
 
-Grading runs the model's code, so a model that deliberately forges test output could fool it. Read the passing patches before publishing numbers.
+Grading runs the model's code, so a model that deliberately forges test output could fool it. Read the passing patches before publishing numbers. CPU, memory and processes are limited, disk space is not.
 
 `python bench/bench.py grade D1 --patch fix.diff` grades a patch without any model.

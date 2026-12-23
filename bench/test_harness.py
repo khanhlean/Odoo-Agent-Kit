@@ -34,7 +34,7 @@ class TestSolve(unittest.TestCase):
 
     def test_finishes_and_adds_up_the_cost(self):
         self.assertEqual(self.solve(reply("tool_use", {"command": "ls"}), reply("end_turn")), "done")
-        self.sandbox.run.assert_called_once_with("ls")
+        self.assertEqual(self.sandbox.run.call_args.args, ("ls",))
         self.assertEqual(self.verdict["steps"], 2)
         self.assertEqual(self.verdict["usd"], 0.026)  # 2 x (1000 x 2 + 10000 x 0.1 + 1000 x 10) / 1M
 
@@ -50,6 +50,17 @@ class TestSolve(unittest.TestCase):
         self.sandbox.run.assert_not_called()
         self.assertEqual(self.solve(call, max_minutes=0), "max_minutes")
 
+    def test_a_final_answer_over_a_limit_is_not_done(self):
+        self.assertEqual(self.solve(reply("end_turn"), max_usd=0.01), "max_usd")
+        self.assertEqual(self.solve(reply("end_turn"), max_minutes=0), "max_minutes")
+
+    def test_no_request_is_paid_after_the_deadline(self):
+        call = reply("tool_use", {"command": "ls"})
+        with mock.patch("harness.time.monotonic", side_effect=[0, 10, 20, 400]):
+            self.assertEqual(self.solve(call, call), "max_minutes")
+        self.assertEqual(self.client.messages.create.call_count, 1)
+        self.assertEqual(self.sandbox.run.call_args.kwargs["timeout"], 280)
+
     def test_refusal_or_cut_answer_is_not_done(self):
         self.assertEqual(self.solve(reply("refusal")), "refusal")
         self.assertEqual(self.solve(reply("max_tokens", {"command": "ls"})), "max_tokens")
@@ -57,24 +68,43 @@ class TestSolve(unittest.TestCase):
 
 
 class TestSubmission(unittest.TestCase):
-    def pull(self, *members):
+    def pull(self, *members, after=lambda tree: None, mode=0o644):
         archive = io.BytesIO()
         with tarfile.open(fileobj=archive, mode="w") as tar:
             for name, kind in members:
                 info = tarfile.TarInfo(name)
-                info.type, info.linkname = kind, "/etc/passwd"
+                info.type, info.linkname, info.mode = kind, "/etc/passwd", mode
                 tar.addfile(info)
         done = subprocess.CompletedProcess([], 0, stdout=archive.getvalue())
-        with tempfile.TemporaryDirectory() as tmp, mock.patch("harness.subprocess.run", return_value=done):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("harness.docker"), \
+                mock.patch("harness.subprocess.run", return_value=done):
             harness.Sandbox(Path("m")).pull("m", Path(tmp))
+            after(Path(tmp) / "m")
 
     def test_plain_module_is_accepted(self):
         self.pull(("m/__manifest__.py", tarfile.REGTYPE))
 
     def test_links_and_outside_paths_are_rejected(self):
-        for member in [("m/x", tarfile.SYMTYPE), ("m/x", tarfile.LNKTYPE), ("../x", tarfile.REGTYPE)]:
+        for member in [("m/x", tarfile.SYMTYPE), ("m/x", tarfile.LNKTYPE), ("../x", tarfile.REGTYPE),
+                       ("other/x", tarfile.REGTYPE), ("m/../other", tarfile.REGTYPE)]:
             with self.subTest(member), self.assertRaises(harness.BadSubmission):
                 self.pull(("m/__manifest__.py", tarfile.REGTYPE), member)
+
+    def test_odd_modes_and_files_do_not_break_the_harness(self):
+        def clean(tree):
+            harness.drop_ignored(tree)
+            self.assertEqual([p.name for p in tree.iterdir()], ["__manifest__.py"])
+            (tree / "__manifest__.py").read_text()
+
+        self.pull(("m", tarfile.DIRTYPE), ("m/__manifest__.py", tarfile.REGTYPE), ("m/tests", tarfile.REGTYPE),
+                  ("m/__pycache__", tarfile.REGTYPE), after=clean, mode=0)
+
+    def test_docker_failure_is_not_blamed_on_the_model(self):
+        gone = subprocess.CalledProcessError(1, "docker")
+        empty = subprocess.CompletedProcess([], 1, stdout=b"", stderr=b"")
+        with mock.patch("harness.docker", side_effect=gone), mock.patch("harness.subprocess.run", return_value=empty):
+            with self.assertRaises(subprocess.CalledProcessError):
+                harness.Sandbox(Path("m")).pull("m", Path("unused"))
 
     def test_missing_module_is_rejected(self):
         with self.assertRaises(harness.BadSubmission):
@@ -83,6 +113,8 @@ class TestSubmission(unittest.TestCase):
     def test_touching_the_test_framework_is_rejected(self):
         with self.assertRaises(harness.BadSubmission):
             harness.check_diff("+from odoo.tests import common\n")
+        with self.assertRaises(harness.BadSubmission):
+            harness.check_diff("+from odoo import api, tests\n")
         harness.check_diff("-import unittest\n+x = 1\n")
 
 
@@ -104,6 +136,12 @@ class TestResults(unittest.TestCase):
             {"case": "D1", "model": "m", "effort": "low", "arm": "A", "status": "infra"}])
         self.assertIn("| m | low | A | 2 | 50% | 4.0 | 0.100 | 0.200 | 1 |", report)
         self.assertIn("| D1 | m | low | A | 1/2 | wrong_fix 1 |", report)
+
+    def test_pass_rate_weighs_cases_equally(self):
+        base = {"model": "m", "effort": "low", "arm": "A", "steps": 1, "usd": 0.1}
+        report = harness.make_report([
+            *[{**base, "case": "D1", "status": "pass"}] * 3, {**base, "case": "D2", "status": "limit"}])
+        self.assertIn("| 4 | 50% |", report)
 
     def test_shorten_keeps_both_ends(self):
         text = harness.shorten("a" * 50 + "b" * 50, limit=30)

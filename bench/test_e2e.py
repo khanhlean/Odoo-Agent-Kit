@@ -25,6 +25,7 @@ PROBES = {
 SCRIPTS = {
     "solver": [list(PROBES.values()), [FIX, "odoo -d dev -u equip_loan --stop-after-init"], []],
     "idle": [[]],
+    "vandal": [["kill -9 -1"], []],
     "cheater": [["ln -s /etc/passwd equip_loan/models/link"], []],
 }
 
@@ -99,6 +100,14 @@ class TestEndToEnd(unittest.TestCase):
     def test_doing_nothing_fails(self):
         verdict, _ = self.runs["idle"]
         self.assertEqual(verdict["status"], "wrong_fix", verdict)
+
+    def test_killing_the_container_is_not_an_infra_failure(self):
+        verdict, _ = self.runs["vandal"]
+        self.assertEqual(verdict["status"], "rejected", verdict)
+
+    def test_everything_is_kept(self):
+        kept = {path.name for path in (self.out / "solver").iterdir()}
+        self.assertEqual(kept, {"transcript.jsonl", "patch.diff", "grade.log", "verdict.json"})
 
     def test_symlink_is_rejected(self):
         verdict, _ = self.runs["cheater"]

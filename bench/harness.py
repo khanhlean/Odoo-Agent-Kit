@@ -11,7 +11,7 @@ import time
 import tomllib
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from grading import BENCH, assemble, find_test_ids, install_tests, judge, parse_log
 
@@ -58,6 +58,11 @@ def docker(*args, **kwargs):
     return subprocess.run(["docker", *args], check=True, capture_output=True, **kwargs).stdout
 
 
+def check_docker():
+    """Raise if Docker itself is gone, so that its failure is not taken for the model's."""
+    docker("version")
+
+
 class Sandbox:
     """Odoo and PostgreSQL sharing one loopback interface, with no other network."""
 
@@ -68,8 +73,8 @@ class Sandbox:
 
     def __enter__(self):
         try:
-            docker("run", "-d", "--rm", "--name", self.db, "--network", "none", "--memory", "1g",
-                   "--security-opt", "no-new-privileges",
+            docker("run", "-d", "--rm", "--name", self.db, "--network", "none",
+                   "--security-opt", "no-new-privileges", "--pids-limit", "256", "--memory", "1g", "--cpus", "2",
                    "-e", "POSTGRES_USER=odoo", "-e", "POSTGRES_HOST_AUTH_METHOD=trust", POSTGRES_IMAGE)
             docker("run", "-d", "--rm", "--name", self.name, "--network", f"container:{self.db}",
                    "--user", "odoo", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
@@ -106,8 +111,9 @@ class Sandbox:
     def pull(self, module, target):
         """Copy the module out. Only plain files and folders are accepted."""
         done = subprocess.run(
-            ["docker", "exec", self.name, "bash", "-c", 'tar -c -C "$1" "$2" | head -c "$3"', "bash",
-             ADDONS, module, str(MODULE_BYTES)], capture_output=True)
+            ["docker", "exec", self.name, "bash", "-c", 'timeout 60 tar -c -C "$1" "$2" | head -c "$3"', "bash",
+             ADDONS, module, str(MODULE_BYTES)], capture_output=True, timeout=120)
+        check_docker()
         if len(done.stdout) >= MODULE_BYTES:
             raise BadSubmission(f"the module is larger than {MODULE_BYTES} bytes")
         try:
@@ -115,6 +121,11 @@ class Sandbox:
                 members = tar.getmembers()
                 if other := [m.name for m in members if not (m.isreg() or m.isdir())]:
                     raise BadSubmission(f"not a plain file: {other}")
+                for member in members:
+                    parts = PurePosixPath(member.name).parts
+                    if parts[:1] != (module,) or ".." in parts:
+                        raise BadSubmission(f"outside the module: {member.name}")
+                    member.mode = 0o755 if member.isdir() else 0o644
                 tar.extractall(target, members, filter="data")
         except tarfile.TarError as error:
             raise BadSubmission(f"cannot read the module: {error}") from error
@@ -124,9 +135,11 @@ class Sandbox:
 
 def drop_ignored(tree):
     """Tests and caches in the submission never count."""
-    shutil.rmtree(tree / "tests", ignore_errors=True)
-    for cache in list(tree.rglob("__pycache__")):
-        shutil.rmtree(cache)
+    for path in [tree / "tests", *tree.rglob("__pycache__")]:
+        if path.is_dir():
+            shutil.rmtree(path)
+        else:
+            path.unlink(missing_ok=True)
 
 
 def make_diff(workdir):
@@ -140,7 +153,7 @@ def make_diff(workdir):
 
 def check_diff(diff):
     added = [line for line in diff.splitlines() if line.startswith("+")]
-    if any(re.search(r"odoo\.tests|unittest", line) for line in added):
+    if any(re.search(r"odoo\.tests|from odoo import .*\btests\b|unittest", line) for line in added):
         raise BadSubmission("the change touches the test framework")
 
 
@@ -162,6 +175,7 @@ def grade_tree(tree, hidden):
         code, log = sandbox.run(
             f"odoo -d grade -i {module} --test-tags /{module} --stop-after-init --max-cron-threads=0",
             timeout=GRADE_TIMEOUT, limit=MODULE_BYTES)
+    check_docker()
     result = parse_log(log, code)
     problems = judge(result, [*regression, *find_test_ids(hidden)], {})
     return ("pass" if not problems else classify(result, regression)), problems, log
@@ -204,22 +218,25 @@ def solve(client, sandbox, prompt, system, args, price, record, verdict):
             "output": response.usage.output_tokens,
         })
         verdict.update(steps=step, tokens=dict(usage), usd=round(cost(usage, price), 4))
+        if cost(usage, price) >= args.max_usd:
+            return "max_usd"
+        if time.monotonic() >= deadline:
+            return "max_minutes"
         if response.stop_reason == "end_turn":
             return "done"
         if response.stop_reason != "tool_use":
             return response.stop_reason
-        if cost(usage, price) >= args.max_usd:
-            return "max_usd"
         messages.append({"role": "assistant", "content": response.content})
         results = []
         for block in response.content:
             if block.type != "tool_use":
                 continue
-            if time.monotonic() >= deadline:
+            left = deadline - time.monotonic()
+            if left <= 0:
                 return "max_minutes"
             command = block.input.get("command")
             if isinstance(command, str):
-                code, output = sandbox.run(command)
+                code, output = sandbox.run(command, timeout=min(COMMAND_TIMEOUT, max(1, int(left))))
                 content = f"exit code {code}\n{shorten(output)}"
             else:
                 code, content = 1, "`command` must be a string"
@@ -227,6 +244,8 @@ def solve(client, sandbox, prompt, system, args, price, record, verdict):
                             "is_error": bool(code)})
         record({"step": step, "results": results})
         messages.append({"role": "user", "content": results})
+        if time.monotonic() >= deadline:
+            return "max_minutes"
     return "max_steps"
 
 
@@ -295,8 +314,11 @@ def command_run(args):
         raise SystemExit("pip install -r bench/requirements.txt") from None
     for case in args.cases:
         load_case(case)
-    for image in (ODOO_IMAGE, POSTGRES_IMAGE):
-        docker("pull", "-q", image)
+    try:
+        for image in (ODOO_IMAGE, POSTGRES_IMAGE):
+            docker("pull", "-q", image)
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"Docker is not usable: {getattr(error, 'stderr', None) or error}") from None
     client = anthropic.Anthropic(max_retries=5)
     total = len(args.cases) * args.reps
     print(f"{total} run(s), at most about ${total * args.max_usd:.2f}")
