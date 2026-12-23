@@ -45,7 +45,7 @@ python bench/bench.py run D1 --model claude-sonnet-5-6
 python bench/bench.py report
 ```
 
-One attempt stops at 40 turns, 30 minutes or 1 USD (`--max-steps`, `--max-minutes`, `--max-usd`). Cost is checked after each turn, so the last turn can go over.
+One attempt stops at 40 turns, 30 minutes or 1 USD (`--max-steps`, `--max-minutes`, `--max-usd`). Cost is checked after each turn, so the last turn can go over. Time is checked between model calls and commands.
 
 1. The module with the bug is installed in a container that has Odoo, PostgreSQL and a shell, but no network, hidden tests or solution.
 2. The model gets `prompt.md` and one tool, `run_command`.

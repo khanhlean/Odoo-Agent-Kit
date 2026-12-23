@@ -34,6 +34,7 @@ class TestSolve(unittest.TestCase):
 
     def test_finishes_and_adds_up_the_cost(self):
         self.assertEqual(self.solve(reply("tool_use", {"command": "ls"}), reply("end_turn")), "done")
+        self.sandbox.run.assert_called_once()
         self.assertEqual(self.sandbox.run.call_args.args, ("ls",))
         self.assertEqual(self.verdict["steps"], 2)
         self.assertEqual(self.verdict["usd"], 0.026)  # 2 x (1000 x 2 + 10000 x 0.1 + 1000 x 10) / 1M
@@ -68,14 +69,14 @@ class TestSolve(unittest.TestCase):
 
 
 class TestSubmission(unittest.TestCase):
-    def pull(self, *members, after=lambda tree: None, mode=0o644):
+    def pull(self, *members, after=lambda tree: None, mode=0o644, code=0):
         archive = io.BytesIO()
         with tarfile.open(fileobj=archive, mode="w") as tar:
             for name, kind in members:
                 info = tarfile.TarInfo(name)
                 info.type, info.linkname, info.mode = kind, "/etc/passwd", mode
                 tar.addfile(info)
-        done = subprocess.CompletedProcess([], 0, stdout=archive.getvalue())
+        done = subprocess.CompletedProcess([], code, stdout=archive.getvalue())
         with tempfile.TemporaryDirectory() as tmp, mock.patch("harness.docker"), \
                 mock.patch("harness.subprocess.run", return_value=done):
             harness.Sandbox(Path("m")).pull("m", Path(tmp))
@@ -105,6 +106,10 @@ class TestSubmission(unittest.TestCase):
         with mock.patch("harness.docker", side_effect=gone), mock.patch("harness.subprocess.run", return_value=empty):
             with self.assertRaises(subprocess.CalledProcessError):
                 harness.Sandbox(Path("m")).pull("m", Path("unused"))
+
+    def test_partial_copy_is_rejected(self):
+        with self.assertRaises(harness.BadSubmission):
+            self.pull(("m/__manifest__.py", tarfile.REGTYPE), code=124)
 
     def test_missing_module_is_rejected(self):
         with self.assertRaises(harness.BadSubmission):
