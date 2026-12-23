@@ -1,8 +1,8 @@
 diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
 --- a/equip_loan/models/equip_loan.py
 +++ b/equip_loan/models/equip_loan.py
-@@ -15,7 +15,7 @@ class EquipLoan(models.Model):
-     line_ids = fields.One2many("equip.loan.line", "loan_id", string="Equipment")
+@@ -25,7 +25,7 @@ class EquipLoan(models.Model):
+     reminder_date = fields.Date(string="Reminded On", readonly=True, copy=False)
      deposit_total = fields.Monetary(compute="_compute_deposit_total", store=True)
  
 -    @api.depends("line_ids.quantity", "line_ids.unit_deposit")
