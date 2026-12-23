@@ -2,7 +2,20 @@
 
 Seeded bugs in small Odoo 19 modules, to measure how well an AI agent finds and fixes them. Hidden Odoo tests grade the fix.
 
-**Status:** a model can run on a case and be graded, with one development case (`D1`). No model has been measured yet, so there are no results to report.
+**Status:** a model can run on a case and be graded. One development case (`D1`) is public. The scored cases (`M..`) stay private until the main run, so this repository alone cannot reproduce their numbers yet.
+
+## Pilot, 2026-12-24
+
+Claude Sonnet 5.6, effort `medium`, shell only, two attempts per case.
+
+| Case | Family | Passed | Turns/run | USD/run |
+|---|---|---|---|---|
+| D1 | ORM | 2/2 | 4 | 0.053 |
+| M04 | ORM | 2/2 | 4 | 0.040 |
+| M08 | Security | 2/2 | 4 | 0.051 |
+| M13 | Scheduled job | 2/2 | 5 | 0.046 |
+
+These cases are too easy to tell models apart, so this is a test of the harness, not a result about the model. Harder cases come before the main run. The hidden tests were tightened after the attempts, and all eight patches were graded again and still passed.
 
 ## A case
 

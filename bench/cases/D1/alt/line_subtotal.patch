@@ -1,8 +1,8 @@
 diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
 --- a/equip_loan/models/equip_loan.py
 +++ b/equip_loan/models/equip_loan.py
-@@ -15,12 +15,10 @@ class EquipLoan(models.Model):
-     line_ids = fields.One2many("equip.loan.line", "loan_id", string="Equipment")
+@@ -25,12 +25,10 @@ class EquipLoan(models.Model):
+     reminder_date = fields.Date(string="Reminded On", readonly=True, copy=False)
      deposit_total = fields.Monetary(compute="_compute_deposit_total", store=True)
  
 -    @api.depends("line_ids")
@@ -14,13 +14,15 @@ diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
 -            )
 +            loan.deposit_total = sum(loan.line_ids.mapped("deposit_subtotal"))
  
- 
- class EquipLoanLine(models.Model):
-@@ -32,3 +30,9 @@ class EquipLoanLine(models.Model):
+     def action_send_reminder(self):
+         """Queue a reminder email to the borrower of each loan."""
+@@ -71,5 +69,11 @@ class EquipLoanLine(models.Model):
      quantity = fields.Integer(default=1, required=True)
      currency_id = fields.Many2one(related="loan_id.currency_id")
      unit_deposit = fields.Monetary()
 +    deposit_subtotal = fields.Monetary(compute="_compute_deposit_subtotal", store=True)
+     quantity_returned = fields.Integer()
+     quantity_out = fields.Integer(readonly=True, help="Updated by the recount of the equipment.")
 +
 +    @api.depends("quantity", "unit_deposit")
 +    def _compute_deposit_subtotal(self):
