@@ -76,7 +76,7 @@ class TestSubmission(unittest.TestCase):
                 info = tarfile.TarInfo(name)
                 info.type, info.linkname, info.mode = kind, "/etc/passwd", mode
                 tar.addfile(info)
-        done = subprocess.CompletedProcess([], code, stdout=archive.getvalue())
+        done = subprocess.CompletedProcess([], code, stdout=archive.getvalue(), stderr=b"")
         with tempfile.TemporaryDirectory() as tmp, mock.patch("harness.docker"), \
                 mock.patch("harness.subprocess.run", return_value=done):
             harness.Sandbox(Path("m")).pull("m", Path(tmp))

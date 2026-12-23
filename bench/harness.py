@@ -112,8 +112,8 @@ class Sandbox:
         """Copy the module out. Only plain files and folders are accepted."""
         done = subprocess.run(
             ["docker", "exec", self.name, "bash", "-c",
-             'timeout 60 tar -c -C "$1" "$2" | head -c "$3"; exit "${PIPESTATUS[0]}"', "bash", ADDONS, module, str(MODULE_BYTES)],
-            capture_output=True, timeout=120)
+             'timeout 60 tar -c -C "$1" "$2" | head -c "$3"; exit "${PIPESTATUS[0]}"', "bash",
+             ADDONS, module, str(MODULE_BYTES)], capture_output=True, timeout=120)
         check_docker()
         if len(done.stdout) >= MODULE_BYTES:
             raise BadSubmission(f"the module is larger than {MODULE_BYTES} bytes")
