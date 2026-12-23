@@ -1,0 +1,28 @@
+diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
+--- a/equip_loan/models/equip_loan.py
++++ b/equip_loan/models/equip_loan.py
+@@ -15,12 +15,10 @@ class EquipLoan(models.Model):
+     line_ids = fields.One2many("equip.loan.line", "loan_id", string="Equipment")
+     deposit_total = fields.Monetary(compute="_compute_deposit_total", store=True)
+ 
+-    @api.depends("line_ids")
++    @api.depends("line_ids.deposit_subtotal")
+     def _compute_deposit_total(self):
+         for loan in self:
+-            loan.deposit_total = sum(
+-                line.quantity * line.unit_deposit for line in loan.line_ids
+-            )
++            loan.deposit_total = sum(loan.line_ids.mapped("deposit_subtotal"))
+ 
+ 
+ class EquipLoanLine(models.Model):
+@@ -32,3 +30,9 @@ class EquipLoanLine(models.Model):
+     quantity = fields.Integer(default=1, required=True)
+     currency_id = fields.Many2one(related="loan_id.currency_id")
+     unit_deposit = fields.Monetary()
++    deposit_subtotal = fields.Monetary(compute="_compute_deposit_subtotal", store=True)
++
++    @api.depends("quantity", "unit_deposit")
++    def _compute_deposit_subtotal(self):
++        for line in self:
++            line.deposit_subtotal = line.quantity * line.unit_deposit

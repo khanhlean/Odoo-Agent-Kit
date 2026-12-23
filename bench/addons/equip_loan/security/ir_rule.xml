@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="equip_loan_rule_company" model="ir.rule">
+        <field name="name">Equipment loan: multi-company</field>
+        <field name="model_id" ref="model_equip_loan"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="equip_loan_line_rule_company" model="ir.rule">
+        <field name="name">Equipment loan line: multi-company</field>
+        <field name="model_id" ref="model_equip_loan_line"/>
+        <field name="domain_force">[('loan_id.company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

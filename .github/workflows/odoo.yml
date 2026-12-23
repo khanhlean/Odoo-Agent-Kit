@@ -30,3 +30,28 @@ jobs:
               odoo -d odoo_devtools_test "$mode" odoo_devtools --stop-after-init \
               --max-cron-threads=0 --test-tags /odoo_devtools
           done
+
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: odoo
+          POSTGRES_PASSWORD: ci
+        options: >-
+          --health-cmd "pg_isready -U odoo"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate the benchmark cases
+        run: |
+          network=$(docker inspect -f '{{.HostConfig.NetworkMode}}' "${{ job.services.postgres.id }}")
+          docker run --rm --network "$network" --user root \
+            -e PGHOST=postgres -e PGUSER=odoo -e PGPASSWORD=ci \
+            -v "$PWD/bench:/bench:ro" odoo:19.0 bash -ec '
+              apt-get update -qq && apt-get install -yqq git >/dev/null
+              su -s /bin/bash odoo -c "python3 -B /bench/test_bench.py && python3 /bench/bench.py validate --verbose"'
