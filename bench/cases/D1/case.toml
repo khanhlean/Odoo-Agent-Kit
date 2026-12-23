@@ -1,0 +1,13 @@
+module = "equip_loan"
+
+# Hidden tests that must fail, and the text each failure must contain.
+[bug.fails]
+"TestHiddenD1.test_quantity_change" = "total after quantity change"
+"TestHiddenD1.test_unit_deposit_change" = "total after unit deposit change"
+
+[wrong.drop_store.fails]
+"TestHiddenD1.test_total_is_stored" = "deposit_total must stay stored"
+
+[wrong.onchange_only.fails]
+"TestHiddenD1.test_quantity_change" = "total after quantity change"
+"TestHiddenD1.test_unit_deposit_change" = "total after unit deposit change"

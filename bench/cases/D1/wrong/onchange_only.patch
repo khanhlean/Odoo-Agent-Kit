@@ -1,0 +1,14 @@
+diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
+--- a/equip_loan/models/equip_loan.py
++++ b/equip_loan/models/equip_loan.py
+@@ -22,6 +22,10 @@ class EquipLoan(models.Model):
+                 line.quantity * line.unit_deposit for line in loan.line_ids
+             )
+ 
++    @api.onchange("line_ids")
++    def _onchange_line_ids(self):
++        self._compute_deposit_total()
++
+ 
+ class EquipLoanLine(models.Model):
+     _name = "equip.loan.line"

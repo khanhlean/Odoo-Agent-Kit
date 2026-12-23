@@ -12,11 +12,12 @@ Find repeated SQL queries while working in Odoo 19. The in-browser HUD shows req
 |---|---|
 | [`odoo_devtools/`](odoo_devtools/) | Odoo addon: debug HUD, SQL console, local DB neutralization |
 | [`scripts/odoo_log_monitor.py`](scripts/odoo_log_monitor.py) | Tails `odoo.log` with colors and filters; can launch Odoo itself and optionally truncate the log |
+| [`bench/`](bench/) | Seeded Odoo bugs for measuring AI agents. Cases can be validated; running agents is in progress |
 | [`scripts/run_odoo_w_monitor.bat`](scripts/run_odoo_w_monitor.bat) | Windows launcher: starts Odoo through the monitor in a new window |
 
 ## Roadmap: AI agent layer
 
-Planned, not implemented yet.
+Planned. Only the case validation of [`bench/`](bench/) exists so far.
 
 | Path | Goal |
 |---|---|

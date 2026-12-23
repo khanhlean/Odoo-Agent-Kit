@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equip_equipment_user,equip.equipment user,model_equip_equipment,base.group_user,1,1,1,1
+access_equip_loan_user,equip.loan user,model_equip_loan,base.group_user,1,1,1,1
+access_equip_loan_line_user,equip.loan.line user,model_equip_loan_line,base.group_user,1,1,1,1

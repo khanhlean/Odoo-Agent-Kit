@@ -1,0 +1,15 @@
+diff --git a/equip_loan/models/equip_loan.py b/equip_loan/models/equip_loan.py
+--- a/equip_loan/models/equip_loan.py
++++ b/equip_loan/models/equip_loan.py
+@@ -13,9 +13,9 @@ class EquipLoan(models.Model):
+     )
+     currency_id = fields.Many2one(related="company_id.currency_id")
+     line_ids = fields.One2many("equip.loan.line", "loan_id", string="Equipment")
+-    deposit_total = fields.Monetary(compute="_compute_deposit_total", store=True)
++    deposit_total = fields.Monetary(compute="_compute_deposit_total")
+ 
+-    @api.depends("line_ids")
++    @api.depends("line_ids.quantity", "line_ids.unit_deposit")
+     def _compute_deposit_total(self):
+         for loan in self:
+             loan.deposit_total = sum(
