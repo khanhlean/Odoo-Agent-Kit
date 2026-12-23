@@ -7,6 +7,8 @@
             <list>
                 <field name="name"/>
                 <field name="partner_id"/>
+                <field name="date_due"/>
+                <field name="state"/>
                 <field name="currency_id" column_invisible="1"/>
                 <field name="deposit_total" sum="Total"/>
             </list>
@@ -18,16 +20,23 @@
         <field name="model">equip.loan</field>
         <field name="arch" type="xml">
             <form>
+                <header>
+                    <button name="action_send_reminder" type="object" string="Send Reminder" invisible="state != 'out'"/>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
                 <sheet>
                     <group>
                         <field name="name"/>
                         <field name="partner_id"/>
+                        <field name="date_due"/>
+                        <field name="reminder_date"/>
                         <field name="company_id" groups="base.group_multi_company"/>
                     </group>
                     <field name="line_ids">
                         <list editable="bottom">
                             <field name="equipment_id"/>
                             <field name="quantity"/>
+                            <field name="quantity_returned"/>
                             <field name="unit_deposit"/>
                         </list>
                     </field>
@@ -45,6 +54,27 @@
         <field name="view_mode">list,form</field>
     </record>
 
+    <record id="equip_loan_line_view_list" model="ir.ui.view">
+        <field name="name">equip.loan.line.list</field>
+        <field name="model">equip.loan.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="loan_id"/>
+                <field name="equipment_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="quantity_returned" sum="Total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="unit_deposit"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="equip_loan_line_action" model="ir.actions.act_window">
+        <field name="name">Loan Analysis</field>
+        <field name="res_model">equip.loan.line</field>
+        <field name="view_mode">list</field>
+    </record>
+
     <record id="equip_equipment_action" model="ir.actions.act_window">
         <field name="name">Equipment</field>
         <field name="res_model">equip.equipment</field>
@@ -54,4 +84,5 @@
     <menuitem id="equip_loan_menu_root" name="Equipment Loans"/>
     <menuitem id="equip_loan_menu" parent="equip_loan_menu_root" action="equip_loan_action" sequence="10"/>
     <menuitem id="equip_equipment_menu" parent="equip_loan_menu_root" action="equip_equipment_action" sequence="20"/>
+    <menuitem id="equip_loan_line_menu" parent="equip_loan_menu_root" action="equip_loan_line_action" sequence="30"/>
 </odoo>
